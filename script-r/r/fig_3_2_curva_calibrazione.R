@@ -4,7 +4,7 @@
 # Figura 3.2 – Il costo dei lavori pubblici: MdAPE e PRED(25) sulla
 # validazione al variare del peso B.
 # Dati: curva_calibrazione.csv, prodotto dallo script
-# verifica_criterio_calibrazione.py (cartella Conteggi_par_3.2), che
+# verifica_criterio_calibrazione.py (codice disponibile su richiesta), che
 # usa le funzioni di Nablito ABE v1.0-tesi senza modificarle: stesso
 # caricamento, stessa divisione dei dati (seed 20260918), stessa prior sul
 # train, stessa griglia di 13 rapporti σ²/τ₀² (da 0,001 a 1.000).

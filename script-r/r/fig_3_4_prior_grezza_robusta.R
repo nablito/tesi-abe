@@ -4,7 +4,7 @@
 # Figura 3.4 – La media di θ della prior, grezza e senza i progetti con
 # θ < −3, per classe e grandezza.
 # Dati: prior_grezza_robusta.csv, prodotto dallo script conteggi_par_3_3.py
-# (cartella Conteggi_par_3.3) con la funzione fit di Nablito ABE
+# (codice disponibile su richiesta) con la funzione fit di Nablito ABE
 # v1.0-tesi, sul train: media grezza e media senza i progetti con θ < −3
 # (opzione min_theta = −3 di ABE). Il punto è la media grezza, la punta
 # della freccia la media senza la coda; la linea verticale segna lo zero.

@@ -417,7 +417,7 @@ function etichette(){ // estremi della fascia sotto la barra: se le due etichett
     else if(dxOk&&xr>=xl+wl+g)r.style.transform="none";
     else if(sxOk&&dxOk&&xl<=xr-g){l.style.transform="translateX(-100%)";r.style.transform="none";}
     else{r.style.top="80px";bar.style.height="98px";}}}
-addEventListener("resize",etichette);
+{let lw=document.documentElement.clientWidth;addEventListener("resize",()=>{const cw=document.documentElement.clientWidth;if(cw===lw)return;lw=cw;etichette();});}
 calcola();
 }
 </script>
@@ -428,10 +428,17 @@ al();addEventListener('resize',al);})();
 </script>
 <script>
 (function(){const p=document.querySelector('.top p'),w=p.parentElement;
-function fit(){p.style.fontSize='';p.classList.add('una');const cs=getComputedStyle(w),av=w.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
- const r=document.createRange();r.selectNodeContents(p);const tw=r.getBoundingClientRect().width;
- if(tw<=av)return;const f=16*av/tw*0.99;if(f>=13)p.style.fontSize=f+'px';else p.classList.remove('una');}
-fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();
+/* il sottotitolo si misura su una copia invisibile: la pagina non cambia mai durante la misura, quindi niente scatti */
+function larga(){const b=document.createElement('div');b.style.cssText='position:absolute;width:0;height:0;overflow:hidden;visibility:hidden';
+ const c=p.cloneNode(true);c.className='';c.style.cssText='white-space:nowrap';b.appendChild(c);w.appendChild(b);
+ const r=document.createRange();r.selectNodeContents(c);const tw=r.getBoundingClientRect().width;b.remove();return tw;}
+function fit(){const cs=getComputedStyle(w),av=w.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),tw=larga();
+ let una=true,fs='';if(tw>av){const f=16*av/tw*0.99;if(f>=13)fs=f+'px';else una=false;}
+ p.classList.toggle('una',una);p.style.fontSize=fs;}
+/* sul telefono la barra degli indirizzi cambia solo l'altezza della finestra: si ricalcola solo se cambia la larghezza */
+let lw=0;fit();lw=document.documentElement.clientWidth;
+addEventListener('resize',()=>{const cw=document.documentElement.clientWidth;if(cw===lw)return;lw=cw;fit();});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();
 </script>
 <script>
 /* allinea il fondo della colonna destra a quello del modulo a sinistra (niente gradino) */

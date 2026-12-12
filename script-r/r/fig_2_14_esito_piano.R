@@ -3,7 +3,7 @@
 # fig_2_14_esito_piano.R
 # Figura 2.14 – Esito rispetto al piano, per classe: costo e durata.
 # Dati: Nablito ABE v1.0-tesi, data/processed/audit_previsto_effettivo.csv
-# (src/data/audit_previsto_effettivo.py, dataset di lavoro intero, 1.359.176
+# (codice disponibile su richiesta; dataset di lavoro intero, 1.359.176
 # progetti; la durata sui 1.150.298 progetti con durata pianificata > 0).
 # =============================================================================
 

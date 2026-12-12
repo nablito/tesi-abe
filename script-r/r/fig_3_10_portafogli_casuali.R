@@ -4,7 +4,7 @@
 # Figura 3.10 – L'errore sul totale di 10.000 portafogli di 100 lavori
 # pubblici conclusi estratti a caso dal test.
 # Dati: portafogli_100_lavori_conclusi.csv, prodotto dallo script
-# conteggi_par_3_6.py (cartella Conteggi_par_3.6): 10.000 portafogli di
+# conteggi_par_3_6.py (codice disponibile su richiesta): 10.000 portafogli di
 # 100 lavori pubblici conclusi del test, estratti senza reinserimento con seed
 # 20260918; per ciascuno l'errore sul totale, (stima - pagato) / pagato, in
 # percentuale, del piano (stima naive), di ABE e della stima con il peso

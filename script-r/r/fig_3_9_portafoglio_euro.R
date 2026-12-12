@@ -4,7 +4,7 @@
 # Figura 3.9 – Il portafoglio dei progetti conclusi del test: finanziamento
 # previsto, pagato e stime, in milioni di euro.
 # Dati: peso_portafoglio.csv, prodotto dallo script conteggi_par_3_6.py
-# (cartella Conteggi_par_3.6), che usa le funzioni di Nablito ABE
+# (codice disponibile su richiesta), che usa le funzioni di Nablito ABE
 # v1.0-tesi non modificate (divisione con seed 20260918, prior sul train,
 # pesi ufficiali) e riproduce prima i valori di portafoglio.csv. Si usano le
 # righe «solo conclusi»: per ogni classe il finanziamento previsto, il pagato,

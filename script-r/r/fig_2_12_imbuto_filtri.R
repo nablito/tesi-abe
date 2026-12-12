@@ -4,8 +4,8 @@
 # Figura 2.12 – Dal dataset grezzo al dataset di lavoro: i filtri.
 # Dati: Nablito ABE v1.0-tesi, data/processed/tabella_pipeline_filtri.csv
 # (righe dopo ogni filtro) e, per l'ultima barra, le righe per macro-classe
-# (docs/METODOLOGIA_LOG.md, «Filtri applicati»; confermate da un conteggio
-# dell'autore). Il campione da 9.000 righe, solo per i test, non compare.
+# (registro di metodologia di ABE, sezione «Filtri applicati», metodologia
+# disponibile su richiesta; confermate da un conteggio dell'autore). Il campione da 9.000 righe, solo per i test, non compare.
 # =============================================================================
 
 source("00_tema_tesi.R")

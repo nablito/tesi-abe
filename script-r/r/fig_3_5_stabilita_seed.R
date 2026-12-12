@@ -3,8 +3,8 @@
 # fig_3_5_stabilita_seed.R
 # Figura 3.5 – Il costo dei lavori pubblici al variare del seed: MdAPE e
 # PRED(25) dei quattro metodi.
-# Dati: seed_metodi.csv, prodotto dallo script conteggi_par_3_4.py (cartella
-# Conteggi_par_3.4), che ripete l'intera procedura di Nablito ABE
+# Dati: seed_metodi.csv, prodotto dallo script conteggi_par_3_4.py (codice
+# disponibile su richiesta), che ripete l'intera procedura di Nablito ABE
 # v1.0-tesi (funzioni non modificate) con i seed 20260918, 1, 2 e 3 e
 # riproduce i valori ufficiali di stabilita_seed_lavori_pubblici_costo.csv.
 # Si usano le righe del costo dei lavori pubblici sul test di ciascun seed.
