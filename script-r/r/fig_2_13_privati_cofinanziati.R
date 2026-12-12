@@ -6,7 +6,7 @@
 # Dati: conteggi dell'autore su OpenCoesione (dati al 30/04/2026), dataset di
 # lavoro (1.359.176 progetti), classe degli investimenti privati cofinanziati
 # (710.610 progetti); file fig_2_13a_composizione.csv e fig_2_13b_theta_ecdf.csv,
-# prodotti da conteggi_par_2_2.py.
+# prodotti da conteggi_par_2_2.py (codice disponibile su richiesta).
 # =============================================================================
 
 source("00_tema_tesi.R")

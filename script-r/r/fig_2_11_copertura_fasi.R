@@ -2,7 +2,8 @@
 # Codifica del file: UTF-8
 # fig_2_11_copertura_fasi.R
 # Figura 2.11 – Copertura delle date pianificate ed effettive, per fase.
-# Dati: Nablito ABE v1.0-tesi, file output_esplorazione.txt, sezione
+# Dati: Nablito ABE v1.0-tesi, file output_esplorazione.txt (metodologia
+# disponibile su richiesta), sezione
 # «Copertura date pianificate + effettive per fase» (dataset grezzo OpenCoesione,
 # 1.855.230 progetti, dati al 30/04/2026). Valori riportati a mano dall'output.
 # =============================================================================

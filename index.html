@@ -47,6 +47,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system
 .inst .ax{position:absolute;left:0;right:0;top:16px;height:2px;background:rgba(255,255,255,.25)}
 .inst .mk{position:absolute;top:2px;width:4px;height:30px;border-radius:2px}
 .inst .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:#cfe0f3;margin-top:6px}
+.inst .leg .cp{display:inline-flex;gap:16px;white-space:nowrap}
 .inst .leg i{display:inline-block;width:4px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:6px}
 </style>
 <header class="top"><div class="wrap">
@@ -58,7 +59,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system
 </div>
 <div class="inst" aria-hidden="true">
 <div class="row"><div class="ax"></div><div class="band"></div><div class="mk" style="left:26%;background:#cfd6de"></div><div class="mk" style="left:25%;background:#ffffff"></div><div class="mk" style="left:47%;background:#E76F51"></div></div>
-<div class="leg"><span><i style="background:#cfd6de"></i>il piano</span><span><i style="background:#fff"></i>la stima di ABE</span><span><i style="background:#8fc1ff"></i>la fascia al 95%</span><span><i style="background:#E76F51"></i>l’esito reale</span></div>
+<div class="leg"><span class="cp"><span><i style="background:#cfd6de"></i>il piano</span><span><i style="background:#fff"></i>la stima di ABE</span></span><span class="cp"><span><i style="background:#8fc1ff"></i>la fascia al 95%</span><span><i style="background:#E76F51"></i>l’esito reale</span></span></div>
 </div>
 </div></header>
 
@@ -92,24 +93,28 @@ Copia permanente dei materiali su Zenodo: <b>DOI <a href="https://doi.org/10.528
 </footer>
 <script>
 (function(){
-const head=document.querySelector('.head'),t=head.querySelector('h1 span'),sub=head.querySelector('.sub'),s=sub.querySelector('span');
+const head=document.querySelector('.head'),t=head.querySelector('h1 span'),sub=head.querySelector('.sub'),h=t.parentElement;
+/* titolo e sottotitolo si misurano su una copia invisibile: la pagina non cambia mai durante la misura, quindi niente scatti */
+function misura(hf){
+  const b=document.createElement('div');b.style.cssText='position:absolute;width:0;height:0;overflow:hidden;visibility:hidden';
+  const c=head.cloneNode(true);c.style.width='';c.classList.add('fit');
+  const ch=c.querySelector('h1'),cs=c.querySelector('.sub');ch.style.fontSize=hf?hf+'px':'';cs.style.fontSize='';
+  b.appendChild(c);head.parentElement.appendChild(b);
+  const r={tw:ch.querySelector('span').getBoundingClientRect().width,sw:cs.querySelector('span').getBoundingClientRect().width,h0:parseFloat(getComputedStyle(ch).fontSize)};
+  b.remove();return r;}
+function applica(fit,hf,wd,sf){head.classList.toggle('fit',fit);h.style.fontSize=hf;head.style.width=wd;sub.style.fontSize=sf;}
 function fit(){
-  const h=t.parentElement;
-  head.style.width='';sub.style.fontSize='';h.style.fontSize='';head.classList.add('fit');
   const box=head.parentElement,cs=getComputedStyle(box);
   const avail=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-  let tw=t.getBoundingClientRect().width;
-  if(tw>avail){
-    const hf=parseFloat(getComputedStyle(h).fontSize)*avail/tw*0.99;
-    if(hf<20){head.classList.remove('fit');return;}
-    h.style.fontSize=hf+'px';tw=t.getBoundingClientRect().width;
-  }
-  const f=18*tw/s.getBoundingClientRect().width;
-  if(f<14){head.classList.remove('fit');return;}
-  head.style.width=Math.ceil(tw)+'px';
-  sub.style.fontSize=Math.min(f,24)+'px';
+  const m=misura();let tw=m.tw,hf='';
+  if(tw>avail){const v=m.h0*avail/tw*0.99;if(v<20){applica(false,'','','');return;}hf=v+'px';tw=misura(v).tw;}
+  const f=18*tw/m.sw;
+  if(f<14){applica(false,hf,'','');return;}
+  applica(true,hf,Math.ceil(tw)+'px',Math.min(f,24)+'px');
 }
-fit();addEventListener('resize',fit);
+/* sul telefono la barra degli indirizzi cambia solo l'altezza della finestra: si ricalcola solo se cambia la larghezza */
+let lw=0;fit();lw=document.documentElement.clientWidth;
+addEventListener('resize',()=>{const cw=document.documentElement.clientWidth;if(cw===lw)return;lw=cw;fit();});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
 </script>

@@ -4,7 +4,7 @@
 # Figura 3.3 – Il costo sul test: quota di progetti con costo effettivo quasi
 # nullo e quota della somma degli errori che producono.
 # Dati: peso_code_sul_mape.csv, prodotto dallo script conteggi_par_3_3.py
-# (cartella Claude\Conteggi_par_3.3), che usa le funzioni di Nablito ABE
+# (codice disponibile su richiesta), che usa le funzioni di Nablito ABE
 # v1.0-tesi senza modificarle e riproduce le metriche ufficiali del test.
 # Si usano le righe della stima naive: per ogni classe e per il totale, la
 # quota dei progetti del test con θ < −3 (costo effettivo sotto il 5% del

@@ -6,7 +6,8 @@
 # completare il progetto entro una data durata, con le sole stime e con il
 # registro dei rischi.
 # (a) Beta-PERT con peso 4 sul valore più probabile, come nel modulo
-#     core/estimation.py di Nablito PMC 1.0.5: alfa = 1 + 4 (m - a) / (b - a),
+#     core/estimation.py di Nablito PMC 1.0.5 (codice disponibile su
+#     richiesta): alfa = 1 + 4 (m - a) / (b - a),
 #     beta = 1 + 4 (b - m) / (b - a), media = (a + 4m + b) / 6.
 # (b) Durate totali di 10.000 iterazioni del motore di simulazione di
 #     Nablito PMC 1.0.5 (seed 1, modalità «Percorso critico (CPM)», rischio

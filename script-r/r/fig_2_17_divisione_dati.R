@@ -3,8 +3,8 @@
 # fig_2_17_divisione_dati.R
 # Figura 2.17 – La divisione del dataset di lavoro: train, validazione e test.
 # Schema senza dati da leggere: le dimensioni degli insiemi sono quelle della
-# Tabella 2.5 (Nablito ABE v1.0-tesi, docs/METODOLOGIA_LOG.md, sezione
-# «Validazione a tre vie»; divisione casuale dentro ogni classe, seed 20260918).
+# Tabella 2.5 (Nablito ABE v1.0-tesi, registro di metodologia, sezione
+# «Validazione a tre vie», metodologia disponibile su richiesta; divisione casuale dentro ogni classe, seed 20260918).
 # =============================================================================
 
 source("00_tema_tesi.R")

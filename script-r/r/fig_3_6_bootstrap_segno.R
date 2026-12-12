@@ -6,7 +6,7 @@
 # Dati: bootstrap_segno_durata_lavori_pubblici.csv (Nablito ABE v1.0-tesi,
 # data/processed: le 2.000 medie ricampionate con reinserimento sui 69.342
 # progetti del dataset intero) e bootstrap_riepilogo.csv (script
-# conteggi_par_3_4.py, cartella Claude\Conteggi_par_3.4: media osservata e
+# conteggi_par_3_4.py, codice disponibile su richiesta: media osservata e
 # medie senza i progetti con θ < −3 e con θ > 3, sullo stesso dataset).
 # Linee verticali: zero, media osservata, medie senza le due code.
 # =============================================================================
