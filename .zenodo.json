@@ -1,0 +1,18 @@
+{
+  "title": "Adaptive Bayesian Estimator (ABE): materiali della tesi – prototipo web, documentazione, script R e dati",
+  "upload_type": "software",
+  "description": "<p>Materiali di accompagnamento della tesi di Laurea Magistrale in Management (LM-77) «Adaptive Bayesian Estimator (ABE): Machine learning per il forecasting del rischio negli investimenti pubblici e privati», Universitas Mercatorum, A.A. 2026/2027. Contiene il prototipo web di ABE, la documentazione del metodo, gli script R e i dati delle figure e la descrizione della fonte dei dati (OpenCoesione, dati al 30/04/2026, CC BY 4.0). Sito: <a href=\"https://nablito.github.io/tesi-abe/\">https://nablito.github.io/tesi-abe/</a></p><p>Supplementary materials for the Master's thesis in Management (LM-77) \"Adaptive Bayesian Estimator (ABE): Machine learning for risk forecasting in public and private investments\", Universitas Mercatorum, academic year 2026/2027: ABE web prototype, method documentation, R scripts and data behind the figures, and a description of the data source.</p>",
+  "creators": [
+    {"name": "Frasci, Fabio", "affiliation": "Universitas Mercatorum"}
+  ],
+  "contributors": [
+    {"name": "Mazzitelli, Andrea", "affiliation": "Universitas Mercatorum", "type": "Supervisor"}
+  ],
+  "license": "cc-by-4.0",
+  "language": "ita",
+  "keywords": ["Adaptive Bayesian Estimator", "reference class forecasting", "empirical Bayes", "conformal prediction", "project cost forecasting", "OpenCoesione", "project management"],
+  "related_identifiers": [
+    {"identifier": "https://nablito.github.io/tesi-abe/", "relation": "isDocumentedBy", "resource_type": "other"}
+  ],
+  "version": "1.0"
+}
