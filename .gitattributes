@@ -1,0 +1,4 @@
+# Fine riga LF per i file di testo, gli archivi restano binari
+* text=auto eol=lf
+*.zip binary
+*.png binary
