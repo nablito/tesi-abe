@@ -2,6 +2,8 @@
 
 **Sito / Website:** https://nablito.github.io/tesi-abe/
 
+**DOI (Zenodo):** [10.5281/zenodo.25108953](https://doi.org/10.5281/zenodo.25108953)
+
 **Italiano.** Materiali di accompagnamento della tesi di Laurea Magistrale in Management (LM-77) «Adaptive Bayesian Estimator (ABE): Machine learning per il forecasting del rischio negli investimenti pubblici e privati», Universitas Mercatorum, A.A. 2026/2027. Candidato: Fabio Frasci. Relatore: Prof. Andrea Mazzitelli. Il repository contiene il sito della tesi: il prototipo web di ABE, la documentazione del metodo, gli script R e i dati delle figure, la descrizione della fonte dei dati.
 
 **English.** Supplementary materials for the Master's thesis in Management (LM-77) "Adaptive Bayesian Estimator (ABE): Machine learning for risk forecasting in public and private investments", Universitas Mercatorum, academic year 2026/2027. Author: Fabio Frasci. Supervisor: Prof. Andrea Mazzitelli. The repository holds the thesis website: the ABE web prototype, the method documentation, the R scripts and data behind the figures, and a description of the data source.
