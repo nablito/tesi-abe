@@ -1,10 +1,11 @@
 # =============================================================================
 # Codifica del file: UTF-8
-# fig_3_5_stabilita_seed.R
-# Figura 3.5 – Il costo dei lavori pubblici al variare del seed: MdAPE e
+# Autore: Fabio Frasci
+# fig_3_7_stabilita_seed.R
+# Figura 3.7 – Il costo dei lavori pubblici al variare del seed: MdAPE e
 # PRED(25) dei quattro metodi.
-# Dati: seed_metodi.csv, prodotto dallo script conteggi_par_3_4.py (codice
-# disponibile su richiesta), che ripete l'intera procedura di Nablito ABE
+# Dati: seed_metodi.csv, prodotto dallo script conteggi_par_3_4.py (cartella
+# Conteggi_par_3.4), che ripete l'intera procedura di Nablito ABE
 # v1.0-tesi (funzioni non modificate) con i seed 20260918, 1, 2 e 3 e
 # riproduce i valori ufficiali di stabilita_seed_lavori_pubblici_costo.csv.
 # Si usano le righe del costo dei lavori pubblici sul test di ciascun seed.
@@ -44,4 +45,5 @@ g <- ggplot(dati, aes(x = valore, y = seed, colour = metodo, shape = metodo)) +
         legend.box.spacing = unit(0.15, "cm")) +
   guides(colour = guide_legend(nrow = 1), shape = guide_legend(nrow = 1))
 
-salva_figura(g, "fig_3_5_stabilita_seed.png", altezza_cm = 6.6)
+# Testo ingrandito come in tesi: eseguire con Sys.setenv(FIG_K = "1.1")
+salva_figura(g, "fig_3_7_stabilita_seed.png", altezza_cm = 6.6, larghezza_cm = 14.173, taglia_sopra_px = 86)

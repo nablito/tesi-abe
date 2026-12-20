@@ -1,10 +1,11 @@
 # =============================================================================
 # Codifica del file: UTF-8
-# fig_2_17_divisione_dati.R
-# Figura 2.17 – La divisione del dataset di lavoro: train, validazione e test.
+# Autore: Fabio Frasci
+# fig_2_16_divisione_dati.R
+# Figura 2.16 – La divisione del dataset di lavoro: train, validazione e test.
 # Schema senza dati da leggere: le dimensioni degli insiemi sono quelle della
-# Tabella 2.5 (Nablito ABE v1.0-tesi, registro di metodologia, sezione
-# «Validazione a tre vie», metodologia disponibile su richiesta; divisione casuale dentro ogni classe, seed 20260918).
+# Tabella 2.5 (Nablito ABE v1.0-tesi, docs/METODOLOGIA_LOG.md, sezione
+# «Validazione a tre vie»; divisione casuale dentro ogni classe, seed 20260918).
 # =============================================================================
 
 source("00_tema_tesi.R")
@@ -26,7 +27,7 @@ g <- ggplot() +
   annotate("segment", x = 0.4, xend = 79.6, y = 3.35, yend = 3.35, colour = "#555555", linewidth = 0.4) +
   annotate("segment", x = 0.4, xend = 0.4, y = 3.35, yend = 3.15, colour = "#555555", linewidth = 0.4) +
   annotate("segment", x = 79.6, xend = 79.6, y = 3.35, yend = 3.15, colour = "#555555", linewidth = 0.4) +
-  annotate("text", x = 40, y = 3.62, family = font_tesi, size = 3, colour = "#333333",
+  annotate("text", x = 40, y = 3.62, family = font_tesi, size = 3, colour = "#000000",
            label = "train + validazione (1.087.341 progetti): stima della baseline di classe") +
   # la barra divisa in tre insiemi
   geom_rect(data = parti, aes(xmin = x0, xmax = x1, ymin = 2, ymax = 3), fill = parti$colore,
@@ -37,9 +38,10 @@ g <- ggplot() +
             family = font_tesi, size = 2.7) +
   # sotto ogni insieme il suo compito
   geom_text(data = parti, aes(x = centro, y = 1.85, label = uso), family = font_tesi,
-            size = 2.8, colour = "#333333", lineheight = 0.95, vjust = 1) +
+            size = 2.8, colour = "#000000", lineheight = 0.95, vjust = 1) +
   scale_x_continuous(limits = c(-1, 101), expand = c(0, 0)) +
   scale_y_continuous(limits = c(1.05, 3.85), expand = c(0, 0)) +
   theme_void(base_family = font_tesi)
 
-salva_figura(g, "fig_2_17_divisione_dati.png", altezza_cm = 4.4)
+# Testo ingrandito come in tesi: eseguire con Sys.setenv(FIG_K = "1.2")
+salva_figura(g, "fig_2_16_divisione_dati.png", altezza_cm = 4.4, larghezza_cm = 13.747)

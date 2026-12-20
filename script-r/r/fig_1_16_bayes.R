@@ -1,7 +1,8 @@
 # =============================================================================
 # Codifica del file: UTF-8
-# fig_1_10_bayes.R
-# Figura – Aggiornamento bayesiano nel modello normale: distribuzione a priori,
+# Autore: Fabio Frasci
+# fig_1_16_bayes.R
+# Figura 1.16 – Aggiornamento bayesiano nel modello normale: distribuzione a priori,
 # verosimiglianza e distribuzione a posteriori (dati illustrativi).
 # Modello: Gelman et al. (2013), p. 40. Con prior N(mu0, tau0^2) e dato y con
 # varianza sigma^2, la media a posteriori è mu1 = (1 - B) * y + B * mu0, con
@@ -46,7 +47,7 @@ g <- ggplot(curve, aes(x, d, colour = serie, fill = serie)) +
   geom_text(data = medie, aes(x = x, y = altezza * 1.1, label = etichetta, hjust = hj),
             family = font_tesi, size = 3.4, show.legend = FALSE) +
   annotate("text", x = 0.47, y = altezza * 0.62, hjust = 0, family = font_tesi,
-           size = 3.4, colour = "#333333",
+           size = 3.4, colour = "#000000",
            label = paste0("B = ", num2(B), "\nla stima si sposta\ndel ", round(B * 100),
                           "% verso μ₀")) +
   scale_colour_manual(values = colori) +
@@ -56,8 +57,8 @@ g <- ggplot(curve, aes(x, d, colour = serie, fill = serie)) +
   labs(x = "Scostamento (logaritmo del rapporto tra valore effettivo e pianificato)",
        y = "Densità di probabilità") +
   tema_tesi() +
-  theme(legend.position = "top", axis.text.y = element_blank(),
+  theme(legend.position = "bottom", axis.text.y = element_blank(),
         legend.margin = margin(0, 0, 0, 0),
         panel.grid.major.y = element_blank())
 
-salva_figura(g, "fig_1_10_bayes.png", altezza_cm = 7)
+salva_figura(g, "fig_1_16_bayes.png", altezza_cm = 6, larghezza_cm = 14.343)

@@ -1,7 +1,8 @@
 # =============================================================================
 # Codifica del file: UTF-8
-# fig_1_11_baseball.R
-# Figura – Shrinkage di James-Stein sulle medie di battuta di 18 giocatori.
+# Autore: Fabio Frasci
+# fig_1_17_baseball.R
+# Figura 1.17 – Shrinkage di James-Stein sulle medie di battuta di 18 giocatori.
 # Dati: Efron e Hastie (2016), Table 7.1, p. 95: media sui primi 90 turni di
 # battuta della stagione 1970 (MLE), stima di James-Stein (JS) e media nel
 # resto della stagione (valore vero). Il giocatore 2 è Roberto Clemente (p. 103).
@@ -44,7 +45,7 @@ g <- ggplot() +
   annotate("text", x = vero[2] + 0.002, y = 0.75, hjust = 1, label = "Clemente",
            family = font_tesi, size = 3.4, colour = pal_tesi[["corallo"]], fontface = "bold") +
   annotate("text", x = mean(mle), y = 3.38, family = font_tesi, size = 3.2,
-           colour = "#555555", label = paste0("media del gruppo: ", num3(mean(mle)))) +
+           colour = "#000000", label = paste0("media del gruppo: ", num3(mean(mle)))) +
   scale_y_continuous(breaks = livelli, limits = c(0.65, 3.45),
                      labels = c("Media sui primi\n90 turni (MLE)", "Stima di\nJames-Stein",
                                 "Media nel resto\ndella stagione")) +
@@ -53,4 +54,4 @@ g <- ggplot() +
   tema_tesi() +
   theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
 
-salva_figura(g, "fig_1_11_baseball.png", altezza_cm = 7.5)
+salva_figura(g, "fig_1_17_baseball.png", altezza_cm = 6.6, larghezza_cm = 13.593)

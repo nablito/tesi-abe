@@ -1,7 +1,8 @@
 # =============================================================================
 # Codifica del file: UTF-8
-# fig_1_6_mape_evm_xgboost.R
-# Figura – MAPE della stima a finire basata sul CPI e di un modello XGBoost
+# Autore: Fabio Frasci
+# fig_1_8_mape_evm_xgboost.R
+# Figura 1.8 – MAPE della stima a finire basata sul CPI e di un modello XGBoost
 # nelle fasi iniziale e finale di 110 progetti reali.
 # Dati: Narbaev et al. (2024), Table 4, p. 4382. Per XGBoost è riportato
 # l'intervallo tra il valore minimo e massimo delle diverse configurazioni.
@@ -26,10 +27,10 @@ g <- ggplot() +
                linewidth = 6, lineend = "round") +
   geom_point(data = evm, aes(mape, fase, colour = "EAC basato sul CPI"), size = 5) +
   geom_text(data = evm, aes(mape, fase, label = pct2(mape)),
-            nudge_y = 0.22, family = font_tesi, size = 3.6, colour = "#333333") +
+            nudge_y = 0.22, family = font_tesi, size = 3.6, colour = "#000000") +
   geom_text(data = xgb, aes((minimo + massimo) / 2, fase,
                             label = paste0(format(minimo, nsmall = 2, decimal.mark = ","), "–", pct2(massimo))),
-            nudge_y = 0.22, family = font_tesi, size = 3.6, colour = "#333333") +
+            nudge_y = 0.22, family = font_tesi, size = 3.6, colour = "#000000") +
   # etichette dirette al posto della legenda (solo sulla prima riga)
   annotate("text", x = 17.43, y = 2 - 0.25, label = "EAC basato sul CPI",
            family = font_tesi, size = 3.2, colour = pal_tesi[["corallo"]]) +
@@ -44,4 +45,4 @@ g <- ggplot() +
   tema_tesi() +
   theme(panel.grid.major.y = element_blank())
 
-salva_figura(g, "fig_1_6_mape_evm_xgboost.png", altezza_cm = 6.8)
+salva_figura(g, "fig_1_8_mape_evm_xgboost.png", altezza_cm = 6.8, larghezza_cm = 13.564)

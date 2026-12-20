@@ -1,7 +1,8 @@
 # =============================================================================
 # Codifica del file: UTF-8
-# fig_1_5_curve_evm.R
-# Figura – Curve PV, EV e AC di un progetto illustrativo e stime a finire
+# Autore: Fabio Frasci
+# fig_1_7_curve_evm.R
+# Figura 1.7 – Curve PV, EV e AC di un progetto illustrativo e stime a finire
 # (EAC) ottenute con tre formule deterministiche diverse.
 # Dati illustrativi: BAC = 100, durata pianificata 20 mesi, data di controllo
 # al mese 10 con CPI = 0,67 e SPI = 0,80, come nell'esempio di Anbari (2003),
@@ -51,13 +52,13 @@ g <- ggplot() +
   geom_point(data = eac, aes(fine, valore), colour = pal_tesi[["corallo"]], size = 2.6) +
   geom_text(data = eac, aes(fine, valore,
                             label = paste0("EAC = ", formula, " = ", format(round(valore, 1), nsmall = 1, decimal.mark = ","))),
-            hjust = 0, nudge_x = 0.5, family = font_tesi, size = 3.1, colour = "#333333") +
+            hjust = 0, nudge_x = 0.5, family = font_tesi, size = 3.1, colour = "#000000") +
   geom_hline(yintercept = BAC, linetype = "dotted", colour = "#777777") +
   annotate("text", x = 0.3, y = BAC + 7, label = "BAC = 100", hjust = 0,
-           family = font_tesi, size = 3.2, colour = "#555555") +
+           family = font_tesi, size = 3.2, colour = "#000000") +
   geom_vline(xintercept = oggi, linetype = "dotted", colour = "#777777") +
   annotate("text", x = oggi - 0.3, y = 182, label = "Data di controllo",
-           hjust = 1, family = font_tesi, size = 3.2, colour = "#555555") +
+           hjust = 1, family = font_tesi, size = 3.2, colour = "#000000") +
   geom_line(data = curve, aes(mese, valore, colour = serie), linewidth = 1.1) +
   scale_colour_manual(values = c(pal_tesi[["blu"]], pal_tesi[["verde"]], pal_tesi[["ambra"]])) +
   scale_x_continuous(breaks = seq(0, 25, 5), limits = c(0, 41),
@@ -66,4 +67,4 @@ g <- ggplot() +
   labs(x = "Tempo (mesi)", y = "Valore cumulato (migliaia di euro)") +
   tema_tesi()
 
-salva_figura(g, "fig_1_5_curve_evm.png", altezza_cm = 8.2)
+salva_figura(g, "fig_1_7_curve_evm.png", altezza_cm = 8.2, larghezza_cm = 13.759)

@@ -1,17 +1,17 @@
 # =============================================================================
 # Codifica del file: UTF-8
-# fig_2_6_pert_scadenza.R
-# Figura – (a) Distribuzione PERT dell'attività A del progetto d'esempio
+# Autore: Fabio Frasci
+# fig_2_5_pert_scadenza.R
+# Figura 2.5 – (a) Distribuzione PERT dell'attività A del progetto d'esempio
 # «Lavori di ristrutturazione casa» (5, 10 e 20 giorni); (b) probabilità di
 # completare il progetto entro una data durata, con le sole stime e con il
 # registro dei rischi.
 # (a) Beta-PERT con peso 4 sul valore più probabile, come nel modulo
-#     core/estimation.py di Nablito PMC 1.0.5 (codice disponibile su
-#     richiesta): alfa = 1 + 4 (m - a) / (b - a),
+#     core/estimation.py di Nablito PMC 1.0.5: alfa = 1 + 4 (m - a) / (b - a),
 #     beta = 1 + 4 (b - m) / (b - a), media = (a + 4m + b) / 6.
 # (b) Durate totali di 10.000 iterazioni del motore di simulazione di
 #     Nablito PMC 1.0.5 (seed 1, modalità «Percorso critico (CPM)», rischio
-#     sistemico compreso), lette dal file fig_2_6_simulazione.csv.
+#     sistemico compreso), lette dal file fig_2_5_simulazione.csv.
 # Pacchetti richiesti: ggplot2, scales (grid fa parte di R)
 # =============================================================================
 
@@ -45,8 +45,8 @@ g_a <- ggplot(dens, aes(x, d)) +
   annotate("text", x = media + 0.3, y = altezza * 1.16, hjust = 0, lineheight = 0.9,
            family = font_tesi, size = 3.2, colour = pal_tesi[["corallo"]],
            label = paste0("media\n", num2(media))) +
-  annotate("text", x = 12.1, y = altezza * 0.22, hjust = 0, lineheight = 0.9,
-           family = font_tesi, size = 3.2, colour = "#333333",
+  annotate("text", x = 11.1, y = altezza * 0.22, hjust = 0, lineheight = 0.9,
+           family = font_tesi, size = 3.2, colour = "#000000",
            label = paste0("oltre 10 giorni\nnel ", round(p_oltre * 100), "% dei casi")) +
   scale_x_continuous(breaks = c(5, 10, 15, 20)) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.32))) +
@@ -57,7 +57,7 @@ g_a <- ggplot(dens, aes(x, d)) +
         plot.tag.position = c(0.02, 0.98))
 
 # ---------------------------------------------------------------- (b) scadenza di 26 giorni
-sim <- read.csv("fig_2_6_simulazione.csv")
+sim <- read.csv("fig_2_5_simulazione.csv")
 etichette <- c(solo_stime = "Solo stime", con_registro = "Con registro dei rischi")
 colori <- c("Solo stime" = pal_tesi[["blu"]], "Con registro dei rischi" = pal_tesi[["corallo"]])
 sim$serie <- factor(etichette[sim$scenario], levels = etichette)
@@ -82,7 +82,7 @@ nomi <- do.call(rbind, lapply(seq_along(levels(sim$serie)), function(i) {
   data.frame(x = quantile(sim$durata[sim$serie == s], livelli[i]), p = livelli[i], serie = s)
 }))
 nomi$serie <- factor(nomi$serie, levels = etichette)
-nomi$hj <- c(1.08, -0.08)
+nomi$hj <- c(1.2, -0.08)
 punti$hj <- c(1.15, -0.2)
 punti$vj <- c(-0.5, 1.4)
 
@@ -90,7 +90,7 @@ g_b <- ggplot(cdf, aes(x, p, colour = serie)) +
   annotate("segment", x = scadenza, xend = scadenza, y = 0, yend = 0.9,
            colour = "#777777", linetype = "dashed", linewidth = 0.5) +
   annotate("text", x = scadenza - 0.5, y = 0.55, hjust = 1, lineheight = 0.9,
-           family = font_tesi, size = 3.2, colour = "#555555", label = "piano\n26 giorni") +
+           family = font_tesi, size = 3.2, colour = "#000000", label = "piano\n26 giorni") +
   geom_line(linewidth = 1.1) +
   geom_point(data = punti, size = 2.4) +
   geom_text(data = punti, aes(label = pct1(p), hjust = hj, vjust = vj),
@@ -108,9 +108,10 @@ g_b <- ggplot(cdf, aes(x, p, colour = serie)) +
         plot.tag.position = c(0.02, 0.98))
 
 # ---------------------------------------------------------------- salvataggio (due pannelli)
-png("fig_2_6_pert_scadenza.png", width = 13.5, height = 6.4, units = "cm", res = 600, bg = "white")
+png("fig_2_5_pert_scadenza.png", width = 13.900, height = 6.4, units = "cm", res = 600, bg = "white")
 grid.newpage()
 pushViewport(viewport(layout = grid.layout(1, 2)))
 print(g_a, vp = viewport(layout.pos.row = 1, layout.pos.col = 1))
 print(g_b, vp = viewport(layout.pos.row = 1, layout.pos.col = 2))
 invisible(dev.off())
+rifila_png("fig_2_5_pert_scadenza.png")   # toglie il bianco ai lati: in tesi larga 15 cm

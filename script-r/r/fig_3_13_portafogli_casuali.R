@@ -1,7 +1,8 @@
 # =============================================================================
 # Codifica del file: UTF-8
-# fig_3_10_portafogli_casuali.R
-# Figura 3.10 – L'errore sul totale di 10.000 portafogli di 100 lavori
+# Autore: Fabio Frasci
+# fig_3_13_portafogli_casuali.R
+# Figura 3.13 – L'errore sul totale di 10.000 portafogli di 100 lavori
 # pubblici conclusi estratti a caso dal test.
 # Dati: portafogli_100_lavori_conclusi.csv, prodotto dallo script
 # conteggi_par_3_6.py (codice disponibile su richiesta): 10.000 portafogli di
@@ -35,17 +36,17 @@ colori <- c("Piano (stima naive)" = "#7A828E", "ABE" = pal_tesi[["blu"]],
 g <- ggplot(dati, aes(x = errore, fill = metodo)) +
   annotate("rect", xmin = -5, xmax = 5, ymin = -Inf, ymax = Inf, fill = "#E6E8EC") +
   geom_histogram(binwidth = 1, boundary = 0, colour = NA) +
-  geom_vline(xintercept = 0, colour = "#333333", linewidth = 0.4) +
+  geom_vline(xintercept = 0, colour = "#000000", linewidth = 0.4) +
   geom_text(data = quote, aes(x = 54, y = Inf, label = testo), inherit.aes = FALSE,
-            hjust = 1, vjust = 1.3, size = 2.8, family = font_tesi, colour = "#333333",
+            hjust = 1, vjust = 1.3, size = 2.8, family = font_tesi, colour = "#000000",
             lineheight = 0.95) +
   scale_fill_manual(values = colori, guide = "none") +
   scale_x_continuous(breaks = seq(-10, 50, 10), labels = function(b) paste0(b, "%")) +
   scale_y_continuous(labels = num_it, expand = expansion(mult = c(0, 0.08))) +
   facet_wrap(~ metodo, ncol = 1) +
-  labs(x = "Errore sul totale del portafoglio, in percentuale del pagato (fascia grigia: entro ±5%)",
+  labs(x = "Errore sul totale, in percentuale del pagato (fascia grigia: entro ±5%)",
        y = "Portafogli") +
   tema_tesi(base_size = 10) +
-  theme(strip.text = element_text(hjust = 0, face = "bold"), panel.grid.minor = element_blank())
+  theme(strip.text = element_text(hjust = 0, face = "bold", colour = "#000000"), panel.grid.minor = element_blank())
 
-salva_figura(g, "fig_3_10_portafogli_casuali.png", altezza_cm = 10)
+salva_figura(g, "fig_3_13_portafogli_casuali.png", altezza_cm = 9.613, larghezza_cm = 14.197)

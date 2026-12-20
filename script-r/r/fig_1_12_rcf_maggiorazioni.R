@@ -1,7 +1,8 @@
 # =============================================================================
 # Codifica del file: UTF-8
-# fig_1_8_rcf_maggiorazioni.R
-# Figura – Maggiorazioni da applicare alla stima di costo in base al rischio
+# Autore: Fabio Frasci
+# fig_1_12_rcf_maggiorazioni.R
+# Figura 1.12 – Maggiorazioni da applicare alla stima di costo in base al rischio
 # di sforamento accettato (reference class forecasting, Regno Unito).
 # Dati: Flyvbjerg (2006), versione arXiv, p. 12 e Table 4, p. 24:
 #   ferrovie:          40% (rischio 50%), 57% (rischio 20%), 68% (rischio 10%)
@@ -50,7 +51,7 @@ g <- ggplot(uplift, aes(-rischio, valore, colour = tipo, group = tipo)) +
                      labels = function(x) paste0(x, "%")) +
   labs(x = "Rischio di sforamento accettato", y = "Maggiorazione della stima") +
   tema_tesi() +
-  theme(legend.position = "top",
+  theme(legend.position = "bottom",
         legend.margin = margin(0, 0, 0, 0))
 
-salva_figura(g, "fig_1_8_rcf_maggiorazioni.png", altezza_cm = 8)
+salva_figura(g, "fig_1_12_rcf_maggiorazioni.png", altezza_cm = 8, larghezza_cm = 13.779)

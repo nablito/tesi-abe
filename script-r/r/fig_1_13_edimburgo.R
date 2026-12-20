@@ -1,7 +1,8 @@
 # =============================================================================
 # Codifica del file: UTF-8
-# fig_1_9_edimburgo.R
-# Figura – Tram di Edimburgo: stime del 2004 e costo finale
+# Autore: Fabio Frasci
+# fig_1_13_edimburgo.R
+# Figura 1.13 – Tram di Edimburgo: stime del 2004 e costo finale
 # (milioni di sterline, valori nominali).
 # Dati: Flyvbjerg (2008), p. 17: costo base 255; stima del promotore circa 320;
 #       stima RCF al 50° percentile 357 (255 x 1,40) e all'80° percentile 400
@@ -9,6 +10,8 @@
 #       con tre anni di ritardo (estate 2014).
 # =============================================================================
 
+# In tesi questa figura ha il testo ingrandito del 10%: eseguire prima Sys.setenv(FIG_K = "1.1")
+# (stessi pixel, testo più grande) e in tesi è tagliata di 45 px in alto.
 source("00_tema_tesi.R")
 
 voci <- c("Costo base", "Stima del promotore", "RCF, 50° percentile",
@@ -26,7 +29,7 @@ g <- ggplot(edi, aes(valore, voce)) +
                linewidth = 2.2) +
   geom_point(aes(colour = colore), size = 4) +
   geom_text(aes(label = num_it(valore)), hjust = -0.45, family = font_tesi,
-            size = 3.6, colour = "#333333") +
+            size = 3.6, colour = "#000000") +
   annotate("text", x = 588, y = 1.45, label = paste0("+", scarto, "% rispetto all’80° percentile"),
            family = font_tesi, size = 3.4, colour = pal_tesi[["corallo"]],
            fontface = "bold") +
@@ -37,4 +40,4 @@ g <- ggplot(edi, aes(valore, voce)) +
   tema_tesi() +
   theme(panel.grid.major.y = element_blank())
 
-salva_figura(g, "fig_1_9_edimburgo.png", altezza_cm = 7)
+salva_figura(g, "fig_1_13_edimburgo.png", altezza_cm = 7, larghezza_cm = 14.357, taglia_sopra_px = 46)

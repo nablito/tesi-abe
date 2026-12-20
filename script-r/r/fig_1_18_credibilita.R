@@ -1,7 +1,8 @@
 # =============================================================================
 # Codifica del file: UTF-8
-# fig_1_12_credibilita.R
-# Figura – Errori di previsione della credibilità attuariale, dell'OLS e del
+# Autore: Fabio Frasci
+# fig_1_18_credibilita.R
+# Figura 1.18 – Errori di previsione della credibilità attuariale, dell'OLS e del
 # LASSO per categoria di opera (MAPE e WAPE, in %).
 # Dati: Rokicki e Ostaszewski (2022), Table 3, p. 8 (banca dati 1) e
 # Table 4, p. 9 (banca dati 2).
@@ -44,4 +45,4 @@ g <- ggplot(lungo, aes(valore, categoria, colour = metodo, shape = metodo)) +
         panel.grid.major.y = element_line(colour = "#F0F1F3"),
         panel.spacing = unit(0.8, "cm"))
 
-salva_figura(g, "fig_1_12_credibilita.png", altezza_cm = 8)
+salva_figura(g, "fig_1_18_credibilita.png", altezza_cm = 6.8, larghezza_cm = 12.550)

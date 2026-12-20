@@ -1,7 +1,8 @@
 # =============================================================================
 # Codifica del file: UTF-8
-# fig_3_1_errore_entro_soglia.R
-# Figura 3.1 – Il costo dei lavori pubblici: quota di progetti entro ogni
+# Autore: Fabio Frasci
+# fig_3_2_errore_entro_soglia.R
+# Figura 3.2 – Il costo dei lavori pubblici: quota di progetti entro ogni
 # soglia di errore.
 # Dati: Nablito ABE v1.0-tesi, data/processed/distribuzione_errore_assoluto.csv
 # (errore percentuale assoluto di ogni progetto del test, per metodo).
@@ -44,7 +45,7 @@ g <- ggplot(curve, aes(x = soglia, y = quota, colour = metodo)) +
   geom_vline(data = riferimenti, aes(xintercept = x, linetype = tipo),
              colour = "#8A8F98", linewidth = 0.35, show.legend = FALSE) +
   geom_text(data = riferimenti, aes(x = x, y = 0.985, label = testo), inherit.aes = FALSE,
-            family = font_tesi, size = 2.7, colour = "#555555", hjust = -0.12, vjust = 1) +
+            family = font_tesi, size = 2.7, colour = "#000000", hjust = -0.12, vjust = 1) +
   geom_line(linewidth = 0.75) +
   scale_linetype_manual(values = c(tratt = "dashed", punt = "dotted")) +
   scale_colour_manual(values = colori) +
@@ -57,4 +58,5 @@ g <- ggplot(curve, aes(x = soglia, y = quota, colour = metodo)) +
   tema_tesi(base_size = 10) +
   theme(legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(0.15, "cm"))
 
-salva_figura(g, "fig_3_1_errore_entro_soglia.png", altezza_cm = 7.2)
+# Testo ingrandito come in tesi: eseguire con Sys.setenv(FIG_K = "1.1")
+salva_figura(g, "fig_3_2_errore_entro_soglia.png", altezza_cm = 7.2, larghezza_cm = 13.819)

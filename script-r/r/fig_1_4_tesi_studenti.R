@@ -1,7 +1,8 @@
 # =============================================================================
 # Codifica del file: UTF-8
+# Autore: Fabio Frasci
 # fig_1_4_tesi_studenti.R
-# Figura – Consegna della tesi di 33 studenti: giorni stimati ed effettivi.
+# Figura 1.4 – Consegna della tesi di 33 studenti: giorni stimati ed effettivi.
 # Dati: Buehler, Griffin e Ross (1994), Study 1, Table 1, p. 369 (medie):
 #   giorni stimati: caso ottimistico 27,4; stima più probabile 33,9;
 #   caso pessimistico 48,6; giorni effettivi 55,5;
@@ -47,4 +48,4 @@ g <- ggplot(stime, aes(y = etichetta)) +
         axis.text.y = element_text(hjust = 0, lineheight = 0.95),
         plot.margin = margin(4, 10, 4, 2))
 
-salva_figura(g, "fig_1_4_tesi_studenti.png", altezza_cm = 6.3, larghezza_cm = 10)
+salva_figura(g, "fig_1_4_tesi_studenti.png", altezza_cm = 6.3, larghezza_cm = 11.712)

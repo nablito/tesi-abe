@@ -1,7 +1,8 @@
 # =============================================================================
 # Codifica del file: UTF-8
+# Autore: Fabio Frasci
 # fig_1_1_esiti_progetti.R
-# Figura – Esiti di circa 16.000 grandi progetti (grafico a quadratini).
+# Figura 1.1 – Esiti di circa 16.000 grandi progetti (grafico a quadratini).
 # Dati: Flyvbjerg e Gardner (2023), pp. 2-3 della versione degli autori:
 #   - rispettano tempi, costi e benefici attesi:  0,5%
 #   - rispettano tempi e costi:                   8,5% (di cui 0,5% sopra)
@@ -14,7 +15,7 @@ source("00_tema_tesi.R")
 categorie <- data.frame(
   esito = c("Tempi, costi e benefici",
             "Solo tempi e costi",
-            "Né tempi né costi"),
+            "Né tempi, né costi"),
   quota = c(0.5, 8.0, 91.5)               # percentuali
 )
 categorie$n <- categorie$quota / 0.5      # numero di quadratini
@@ -47,4 +48,4 @@ g <- ggplot(quadratini, aes(colonna, riga, fill = esito)) +
         legend.text = element_text(size = 10)) +
   guides(fill = guide_legend(ncol = 1))
 
-salva_figura(g, "fig_1_1_esiti_progetti.png", altezza_cm = 4.4)
+salva_figura(g, "fig_1_1_esiti_progetti.png", altezza_cm = 4.4, larghezza_cm = 15.320)

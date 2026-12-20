@@ -1,7 +1,8 @@
 # =============================================================================
 # Codifica del file: UTF-8
+# Autore: Fabio Frasci
 # fig_1_2_durata_lavori.R
-# Figura – Durata media dei lavori delle opere pubbliche del PNRR
+# Figura 1.2 – Durata media dei lavori delle opere pubbliche del PNRR
 # per classe di importo.
 # Dati: Corte dei conti (2026), Relazione sullo stato di attuazione del PNRR,
 # p. 18.
@@ -21,7 +22,7 @@ g <- ggplot(durata, aes(classe, giorni, fill = giorni)) +
   geom_text(aes(label = paste0(num_it(giorni), " giorni\n(",
                                num_it(round(anni, 1)), " anni)")),
             vjust = -0.25, family = font_tesi, size = 3.6, lineheight = 0.9,
-            colour = "#333333") +
+            colour = "#000000") +
   scale_fill_gradient(low = pal_tesi[["verde"]], high = pal_tesi[["blu"]],
                       guide = "none") +
   scale_y_continuous(labels = num_it, limits = c(0, 1350),
@@ -30,4 +31,4 @@ g <- ggplot(durata, aes(classe, giorni, fill = giorni)) +
   tema_tesi() +
   theme(panel.grid.major.x = element_blank())
 
-salva_figura(g, "fig_1_2_durata_lavori.png", altezza_cm = 7.7)
+salva_figura(g, "fig_1_2_durata_lavori.png", altezza_cm = 7.7, larghezza_cm = 13.707)
