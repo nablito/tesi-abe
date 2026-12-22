@@ -26,16 +26,16 @@ CATEGORIE = [
         ("Livello di analisi", "il progetto intero, come in Nablito PMC™"),
         ("Costo effettivo", "i pagamenti ai beneficiari"),
         ("Investimenti privati", "solo quelli cofinanziati da fondi pubblici"),
-        ("Progetti in corso", "8,7%: costo effettivo incompleto"),
+        ("Progetti in corso", "8,7%, pagamenti fino al 95%"),
         ("Valore previsto", "il finanziamento, che fa da tetto ai pagamenti"),
     ]),
     ("Rappresentazionale", "il dato è interpretabile", BLU, [
-        ("Metadati", "descrizioni scambiate in otto fasi: si usano i nomi dei campi"),
-        ("Definizioni", "quelle ufficiali dei campi usati (Tabella 2.2)"),
+        ("Metadati", "descrizioni scambiate in otto fasi, si usano i nomi dei campi"),
+        ("Definizioni", "quelle ufficiali dei campi usati (Tabella C.1)"),
     ]),
     ("Accessibilità", "il dato è accessibile", AMBRA, [
         ("Dati aperti", "licenza CC BY 4.0, formato CSV, aggiornamento bimestrale"),
-        ("Versione", "dichiarata: dati al 30/04/2026"),
+        ("Versione", "dati al 30/04/2026"),
     ]),
 ]
 

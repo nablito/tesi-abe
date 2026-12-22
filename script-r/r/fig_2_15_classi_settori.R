@@ -48,7 +48,9 @@ schiarisci <- function(col, t) { v <- col2rgb(col) / 255; v <- v + (1 - v) * t; 
 d$riempimento <- mapply(function(cl, r) if (r == 1) colori_classi[[cl]] else
                           schiarisci(colori_classi[[cl]], min(0.12 + 0.16 * (r - 1), 0.82)),
                         d$classe, d$rango)
-d$testo_col <- ifelse(d$rango <= 2, "white", "#000000")
+# testo bianco solo sui fondi scuri: il colore pieno della classe e il secondo settore degli investimenti (blu)
+d$testo_col <- ifelse(d$rango == 1 | (d$rango == 2 & d$classe == "investimenti_privati_cofinanziati"),
+                      "white", "#000000")
 d$etichetta <- paste0(nomi_settori[d$settore], "\n", pct(d$quota_classe))
 d$gruppo <- paste0(nomi_classi[d$classe], "\n", num(d$classe_n), " progetti (", pct(d$classe_n / totale), ")")
 # nel riquadro piccolo dei lavori pubblici basta il numero: il dettaglio è nel pannello ingrandito

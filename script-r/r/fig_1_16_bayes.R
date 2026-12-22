@@ -35,6 +35,8 @@ medie <- data.frame(x = c(mu0, y, mu1), serie = levels(curve$serie),
                     etichetta = c(paste0("μ₀ = ", num2(mu0)), paste0("y = ", num2(y)),
                                   paste0("μ₁ = ", num2(mu1))))
 medie$serie <- factor(medie$serie, levels = levels(curve$serie))
+# per le scritte l'ambra è troppo chiaro sul bianco: si usa una tonalità più scura
+medie$col_txt <- c(pal_tesi[["blu"]], "#A87A1E", pal_tesi[["corallo"]])
 medie$hj <- c(1.05, -0.4, -0.05)   # etichette sfalsate per non sovrapporsi
 altezza <- max(curve$d)
 
@@ -45,6 +47,7 @@ g <- ggplot(curve, aes(x, d, colour = serie, fill = serie)) +
   geom_segment(data = medie, aes(x = x, xend = x, y = 0, yend = altezza * 1.04),
                linetype = "dashed", linewidth = 0.5, show.legend = FALSE) +
   geom_text(data = medie, aes(x = x, y = altezza * 1.1, label = etichetta, hjust = hj),
+            colour = medie$col_txt,
             family = font_tesi, size = 3.4, show.legend = FALSE) +
   annotate("text", x = 0.47, y = altezza * 0.62, hjust = 0, family = font_tesi,
            size = 3.4, colour = "#000000",

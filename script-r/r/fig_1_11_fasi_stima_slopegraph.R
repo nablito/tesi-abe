@@ -23,7 +23,7 @@ m <- data.frame(
              "Machine learning\nsu dati EVM"),
   ym = c(4, 3, 2, 1), yt = c(3.1, 1.9, 1.9, 1.9), yo = c(4, 3, 2, 1),
   out = c("distribuzione, con prior\ndalla classe di progetti",
-          "una sola stima\na finire (EAC)",
+          "una sola stima\nal completamento (EAC)",
           "intervallo, con prior\ndal giudizio degli esperti",
           "stima più accurata,\nsui dati di avanzamento"),
   col = c(pal_tesi[["corallo"]], "#7d8592", pal_tesi[["ambra"]], pal_tesi[["verde"]])
@@ -45,7 +45,7 @@ g <- ggplot() +
   annotate("point", x = 2, y = c(3.1, 1.9), colour = c(pal_tesi[["corallo"]], "#555555"), size = 3) +
   geom_text(data = m, aes(0.95, ym, label = metodo, colour = col), hjust = 1,
             family = font_tesi, size = 2.7, lineheight = 0.85, fontface = "bold") +
-  geom_text(data = m, aes(3.05, yo, label = out, colour = col), hjust = 0,
+  geom_text(data = m, aes(3.05, yo, label = out), hjust = 0, colour = "#000000",
             family = font_tesi, size = 2.7, lineheight = 0.85) +
   geom_label(data = momenti, aes(x, y, label = t, colour = c), family = font_tesi,
              size = 2.7, label.size = 0, fill = "white") +
@@ -57,4 +57,4 @@ g <- ggplot() +
   scale_y_continuous(limits = c(0.6, 4.75), expand = expansion(0)) +
   theme_void(base_family = font_tesi) + theme(plot.margin = margin(2, 2, 2, 2))
 
-salva_figura(g, "fig_1_11_fasi_stima_slopegraph.png", altezza_cm = 6.5, larghezza_cm = 14.566)
+salva_figura(g, "fig_1_11_fasi_stima_slopegraph.png", altezza_cm = 6.5, larghezza_cm = 14.536)

@@ -45,7 +45,11 @@ g_a <- ggplot(dens, aes(x, d)) +
   annotate("text", x = media + 0.3, y = altezza * 1.16, hjust = 0, lineheight = 0.9,
            family = font_tesi, size = 3.2, colour = pal_tesi[["corallo"]],
            label = paste0("media\n", num2(media))) +
-  annotate("text", x = 11.1, y = altezza * 0.22, hjust = 0, lineheight = 0.9,
+  # la scritta sta nel bianco a destra della curva, con un richiamo all'area colorata
+  annotate("segment", x = 15.3, xend = 12.9, y = altezza * 0.70, yend = altezza * 0.42,
+           colour = "#000000", linewidth = 0.3) +
+  annotate("point", x = 12.9, y = altezza * 0.42, colour = "#000000", size = 0.9) +
+  annotate("text", x = 14.3, y = altezza * 0.84, hjust = 0, lineheight = 0.9,
            family = font_tesi, size = 3.2, colour = "#000000",
            label = paste0("oltre 10 giorni\nnel ", round(p_oltre * 100), "% dei casi")) +
   scale_x_continuous(breaks = c(5, 10, 15, 20)) +

@@ -3,9 +3,9 @@
 # Autore: Fabio Frasci
 # fig_1_17_baseball.R
 # Figura 1.17 – Shrinkage di James-Stein sulle medie di battuta di 18 giocatori.
-# Dati: Efron e Hastie (2016), Table 7.1, p. 95: media sui primi 90 turni di
-# battuta della stagione 1970 (MLE), stima di James-Stein (JS) e media nel
-# resto della stagione (valore vero). Il giocatore 2 è Roberto Clemente (p. 103).
+# Dati: Efron e Hastie (2016), Table 7.1, p. 95: media su 90 turni di battuta
+# (i primi 45 della stagione 1970 più 45 simulati, p. 105; colonna MLE), stima di
+# James-Stein (JS) e media nel resto della stagione (colonna TRUTH). Il giocatore 2 è Roberto Clemente (p. 103).
 # =============================================================================
 
 source("00_tema_tesi.R")
@@ -32,7 +32,7 @@ num3 <- label_number(accuracy = 0.001, decimal.mark = ",")
 
 g <- ggplot() +
   geom_vline(xintercept = mean(mle), colour = pal_tesi[["grigio"]], linewidth = 0.6) +
-  # shrinkage: dalla media sui primi 90 turni alla stima di James-Stein
+  # shrinkage: dalla media su 90 turni alla stima di James-Stein
   geom_segment(data = subset(seg, !clemente), aes(x = x, xend = xend, y = y, yend = yend),
                colour = pal_tesi[["blu"]], linewidth = 0.5, alpha = 0.7) +
   geom_segment(data = subset(seg, clemente), aes(x = x, xend = xend, y = y, yend = yend),
@@ -47,7 +47,7 @@ g <- ggplot() +
   annotate("text", x = mean(mle), y = 3.38, family = font_tesi, size = 3.2,
            colour = "#000000", label = paste0("media del gruppo: ", num3(mean(mle)))) +
   scale_y_continuous(breaks = livelli, limits = c(0.65, 3.45),
-                     labels = c("Media sui primi\n90 turni (MLE)", "Stima di\nJames-Stein",
+                     labels = c("Media su\n90 turni", "Stima di\nJames-Stein",
                                 "Media nel resto\ndella stagione")) +
   scale_x_continuous(labels = num3, breaks = seq(0.15, 0.35, 0.05)) +
   labs(x = "Media di battuta", y = NULL) +

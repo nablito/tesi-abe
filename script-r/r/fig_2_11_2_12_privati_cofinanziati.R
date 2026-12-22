@@ -34,9 +34,12 @@ hb <- 0.27                                          # metà altezza delle barre
 
 grandi  <- a[a$q >= 0.10, ]
 piccole <- a[a$q <  0.10, ]
-# le quote piccole: etichetta sopra la barra, con un trattino che la collega
-piccole$xl <- piccole$xc + ifelse(piccole$benef == "Misto", -0.10, 0.10)
-piccole$yl <- piccole$y + hb + 0.20
+# le quote piccole: etichetta sopra la barra, di fianco a una lineetta ad angolo
+# che parte dalla quota e si ferma prima del numero
+piccole$verso <- ifelse(piccole$benef == "Misto", -1, 1)
+piccole$xl <- piccole$xc + 0.022 * piccole$verso      # fine della lineetta
+piccole$xt <- piccole$xc + 0.030 * piccole$verso      # inizio del numero
+piccole$yl <- piccole$y + hb + 0.17
 
 righe <- unique(a[, c("natura_breve", "y", "quota_con_privato")])
 righe$nome <- paste0(sub(" ad ", "\nad ", sub(" a ", "\na ", righe$natura_breve)),
@@ -52,9 +55,11 @@ ga <- ggplot(a) +
                                colour = benef == "Non ricavabile"),
             family = font_tesi, size = 3.2, show.legend = FALSE) +
   scale_colour_manual(values = c(`TRUE` = nero, `FALSE` = "white"), guide = "none") +
-  geom_segment(data = piccole, aes(x = xc, xend = xl, y = y + hb, yend = yl - 0.07),
-               linewidth = 0.3, colour = nero) +
-  geom_text(data = piccole, aes(x = xl, y = yl, label = pc1(q)),
+  geom_segment(data = piccole, aes(x = xc, xend = xc, y = y + hb, yend = yl),
+               linewidth = 0.3, colour = nero, lineend = "square") +
+  geom_segment(data = piccole, aes(x = xc, xend = xl, y = yl, yend = yl),
+               linewidth = 0.3, colour = nero, lineend = "square") +
+  geom_text(data = piccole, aes(x = xt, y = yl, label = pc1(q), hjust = (1 - verso) / 2),
             family = font_tesi, size = 2.9, colour = nero) +
   geom_text(data = righe, aes(x = 1, y = y - hb - 0.13, label = nota),
             hjust = 1, family = font_tesi, size = 2.9, colour = nero) +
@@ -80,9 +85,9 @@ ga <- ggplot(a) +
 b <- read.csv("fig_2_11b_theta_ecdf.csv", encoding = "UTF-8")
 nb <- tapply(b$n, b$gruppo, max)
 liv <- c("Senza quota privata", "Con quota privata")
-q_pub <- -0.725                                     # logaritmo della quota pubblica mediana (48,5%)
+q_pub <- -0.7246                                    # logaritmo della quota pubblica mediana (48,5%)
 voci <- c(paste0(liv, " (", num(nb[liv]), ")"),
-          "effettivo = previsto (θ = 0)", "quota pubblica mediana, 48,5% (θ = −0,73)")
+          "effettivo = previsto (θ = 0)", "quota pubblica mediana, 48,5% (θ = −0,72)")
 b$serie <- factor(paste0(b$gruppo, " (", num(nb[b$gruppo]), ")"), levels = voci)
 vl <- data.frame(x = c(0, q_pub), serie = factor(voci[3:4], levels = voci))
 col_b <- setNames(c(pal_tesi[["blu"]], pal_tesi[["corallo"]], "#C8891A", pal_tesi[["verde"]]), voci)

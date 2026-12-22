@@ -6,6 +6,7 @@
 # Dati: Flyvbjerg e Gardner (2023), pp. 2-3 della versione degli autori:
 #   - rispettano tempi, costi e benefici attesi:  0,5%
 #   - rispettano tempi e costi:                   8,5% (di cui 0,5% sopra)
+#   - gli altri (91,5%) sforano i tempi, i costi o entrambi
 #   - quindi le tre categorie senza sovrapposizioni sono 0,5% / 8,0% / 91,5%
 # Ogni quadratino vale lo 0,5% dei progetti (200 quadratini: 20 colonne x 10 righe).
 # =============================================================================
@@ -15,7 +16,7 @@ source("00_tema_tesi.R")
 categorie <- data.frame(
   esito = c("Tempi, costi e benefici",
             "Solo tempi e costi",
-            "Né tempi, né costi"),
+            "Fuori tempi o costi"),
   quota = c(0.5, 8.0, 91.5)               # percentuali
 )
 categorie$n <- categorie$quota / 0.5      # numero di quadratini

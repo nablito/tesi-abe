@@ -2,10 +2,10 @@
 # Codifica del file: UTF-8
 # Autore: Fabio Frasci
 # fig_1_2_durata_lavori.R
-# Figura 1.2 – Durata media dei lavori delle opere pubbliche del PNRR
+# Figura 1.2 – Durata media delle opere del PNRR dall'aggiudicazione al collaudo,
 # per classe di importo.
 # Dati: Corte dei conti (2026), Relazione sullo stato di attuazione del PNRR,
-# p. 18.
+# Tavola 2, p. 176 (totale delle fasi, dall'aggiudicazione al collaudo).
 # =============================================================================
 
 source("00_tema_tesi.R")
@@ -27,7 +27,7 @@ g <- ggplot(durata, aes(classe, giorni, fill = giorni)) +
                       guide = "none") +
   scale_y_continuous(labels = num_it, limits = c(0, 1350),
                      expand = expansion(mult = c(0, 0.02))) +
-  labs(x = "Classe di importo dell'opera", y = "Durata media dei lavori (giorni)") +
+  labs(x = "Classe di importo dell'opera", y = "Durata media (giorni)") +
   tema_tesi() +
   theme(panel.grid.major.x = element_blank())
 

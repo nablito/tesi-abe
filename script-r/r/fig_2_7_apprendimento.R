@@ -72,7 +72,7 @@ g <- ggplot() +
   freccia(6.0 + 1.45 + 0.06, 1.85, 9.95 - 1.45 - 0.06, 1.85, verde, lw = 0.6) +
   annotate("text", x = 4.025, y = 2.83, label = "stima dai dati", family = font_tesi,
            size = 2.45, colour = verde) +
-  annotate("text", x = 7.975, y = 2.95, label = "media ponderata\ncon il piano (peso B)", family = font_tesi,
+  annotate("text", x = 7.975, y = 2.95, label = "peso B alla classe,\n1 − B al piano", family = font_tesi,
            size = 2.45, lineheight = 0.9, colour = verde) +
   annotate("text", x = 6.0, y = 0.55,
            label = "Accuratezza verificata su progetti mai visti in fase di stima (par. 2.5)",

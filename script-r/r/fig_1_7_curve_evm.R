@@ -2,11 +2,11 @@
 # Codifica del file: UTF-8
 # Autore: Fabio Frasci
 # fig_1_7_curve_evm.R
-# Figura 1.7 – Curve PV, EV e AC di un progetto illustrativo e stime a finire
-# (EAC) ottenute con tre formule deterministiche diverse.
-# Dati illustrativi: BAC = 100, durata pianificata 20 mesi, data di controllo
-# al mese 10 con CPI = 0,67 e SPI = 0,80, come nell'esempio di Anbari (2003),
-# p. 15. Formule EAC: Anbari (2003), pp. 16-17.
+# Figura 1.7 – Curve PV, EV e AC di un progetto illustrativo e stime al
+# completamento (EAC) ottenute con tre formule deterministiche diverse.
+# Valori alla data di controllo (BAC = 100, PV = 50, EV = 40, AC = 60, quindi
+# CPI = 0,67 e SPI = 0,80) e formule EAC: esempio di Anbari (2003), pp. 13-17.
+# Sono illustrativi la forma delle curve e i tempi (20 mesi, controllo al mese 10).
 # =============================================================================
 
 source("00_tema_tesi.R")
@@ -42,7 +42,7 @@ eac <- data.frame(
 )
 
 g <- ggplot() +
-  # ventaglio tra la stima a finire più bassa e quella più alta
+  # ventaglio tra la stima al completamento più bassa e quella più alta
   annotate("polygon",
            x = c(oggi, durata, max(eac$fine), oggi),
            y = c(ac_oggi, min(eac$valore), max(eac$valore), ac_oggi),
@@ -52,7 +52,7 @@ g <- ggplot() +
   geom_point(data = eac, aes(fine, valore), colour = pal_tesi[["corallo"]], size = 2.6) +
   geom_text(data = eac, aes(fine, valore,
                             label = paste0("EAC = ", formula, " = ", format(round(valore, 1), nsmall = 1, decimal.mark = ","))),
-            hjust = 0, nudge_x = 0.5, family = font_tesi, size = 3.1, colour = "#000000") +
+            hjust = 0, nudge_x = 0.8, nudge_y = c(0, -9, 0), family = font_tesi, size = 3.1, colour = "#000000") +
   geom_hline(yintercept = BAC, linetype = "dotted", colour = "#777777") +
   annotate("text", x = 0.3, y = BAC + 7, label = "BAC = 100", hjust = 0,
            family = font_tesi, size = 3.2, colour = "#000000") +
@@ -61,7 +61,7 @@ g <- ggplot() +
            hjust = 1, family = font_tesi, size = 3.2, colour = "#000000") +
   geom_line(data = curve, aes(mese, valore, colour = serie), linewidth = 1.1) +
   scale_colour_manual(values = c(pal_tesi[["blu"]], pal_tesi[["verde"]], pal_tesi[["ambra"]])) +
-  scale_x_continuous(breaks = seq(0, 25, 5), limits = c(0, 41),
+  scale_x_continuous(breaks = seq(0, 25, 5), limits = c(0, 41.3),
                      expand = expansion(mult = c(0, 0))) +
   scale_y_continuous(labels = num_it, limits = c(0, 195), expand = expansion(mult = c(0, 0.02))) +
   labs(x = "Tempo (mesi)", y = "Valore cumulato (migliaia di euro)") +

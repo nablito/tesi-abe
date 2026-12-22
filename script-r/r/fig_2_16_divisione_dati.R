@@ -4,7 +4,7 @@
 # fig_2_16_divisione_dati.R
 # Figura 2.16 – La divisione del dataset di lavoro: train, validazione e test.
 # Schema senza dati da leggere: le dimensioni degli insiemi sono quelle della
-# Tabella 2.5 (Nablito ABE v1.0-tesi, docs/METODOLOGIA_LOG.md, sezione
+# Tabella 2.4 (Nablito ABE v1.0-tesi, docs/METODOLOGIA_LOG.md, sezione
 # «Validazione a tre vie»; divisione casuale dentro ogni classe, seed 20260918).
 # =============================================================================
 
@@ -16,9 +16,9 @@ parti <- data.frame(
   quota = c("60% · 815.506 progetti", "20% · 271.835", "20% · 271.835"),
   uso = c("stima della prior di ABE\n(par. 2.4)",
           "calibrazione di σ²\n(par. 2.5)",
-          "valutazione finale,\nusata una sola volta"),
+          "valutazione finale\n(capitolo 3)"),
   colore = c(pal_tesi[["blu"]], pal_tesi[["ambra"]], pal_tesi[["corallo"]]),
-  testo = c("white", "#1F1F1F", "white")
+  testo = c("white", "#000000", "white")
 )
 parti$centro <- (parti$x0 + parti$x1) / 2
 

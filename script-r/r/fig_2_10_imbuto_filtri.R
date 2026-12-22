@@ -48,7 +48,7 @@ sc <- data.frame(
   y1  = imb$y[-1] + 0.05,
   x0  = imb$w[-nrow(imb)] / 2 - 0.02,
   n   = -diff(imb$n_righe),
-  testo = c("Date o costi mancanti", "Fine prima dell’inizio", "Altre nature del progetto"))
+  testo = c("Date o costi non validi", "Fine prima dell’inizio", "Altre nature del progetto"))
 sc$p    <- sc$n / tot * 100
 sc$riga1 <- paste0("− ", num(sc$n), " (−", pct1(sc$p), "%)")
 xp <- 0.83                                        # centro dei riquadri degli scarti

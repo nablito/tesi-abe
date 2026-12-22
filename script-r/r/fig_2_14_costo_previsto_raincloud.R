@@ -80,11 +80,12 @@ g <- ggplot() +
                      expand = expansion(mult = 0.01)) +
   coord_cartesian(xlim = c(0, 8), ylim = c(0.52, 3.52), clip = "off") +
   labs(x = "Costo previsto (scala logaritmica)", y = NULL,
-       caption = "I punti sono 150 progetti per classe estratti a caso; densità e scatole usano tutti i progetti.") +
+       caption = paste0("Densità e scatole (quartili e mediana, con baffi a 1,5 volte la distanza interquartile) usano tutti\n",
+                        "i progetti. I punti sono 150 progetti per classe estratti a caso.")) +
   tema_tesi(base_size = 10) +
   theme(panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(colour = "#E6E8EC"),
         axis.text.y = element_text(lineheight = 0.9, colour = nero),
-        plot.caption = element_text(size = 8, colour = nero, hjust = 0, margin = margin(t = 4)),
+        plot.caption = element_text(size = 8, colour = nero, hjust = 0, lineheight = 1, margin = margin(t = 4)),
         plot.caption.position = "plot", plot.margin = margin(8, 24, 6, 8))
 
 salva_figura(g, "fig_2_14_costo_previsto_raincloud.png", altezza_cm = 9.305, larghezza_cm = 14.134)

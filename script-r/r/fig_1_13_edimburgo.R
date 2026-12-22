@@ -2,12 +2,13 @@
 # Codifica del file: UTF-8
 # Autore: Fabio Frasci
 # fig_1_13_edimburgo.R
-# Figura 1.13 – Tram di Edimburgo: stime del 2004 e costo finale
+# Figura 1.13 – Tram di Edimburgo: stime del 2004 per la linea 2 e costo finale
 # (milioni di sterline, valori nominali).
 # Dati: Flyvbjerg (2008), p. 17: costo base 255; stima del promotore circa 320;
 #       stima RCF al 50° percentile 357 (255 x 1,40) e all'80° percentile 400
 #       (255 x 1,57). Love e Ahiaga-Dagbui (2018), p. 366: costo finale 776,
 #       con tre anni di ritardo (estate 2014).
+# Il confronto è indicativo: le stime del 2004 riguardano la sola linea 2.
 # =============================================================================
 
 # In tesi questa figura ha il testo ingrandito del 10%: eseguire prima Sys.setenv(FIG_K = "1.1")

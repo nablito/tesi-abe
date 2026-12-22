@@ -21,6 +21,7 @@
    TYPE Hanken Grotesk 800 for title and buttons, Hanken Grotesk for text
    LAYOUT phone: title, band, big button, cards stacked; laptop: same column, cards in a row of three */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1724);--ink:light-dark(#14202f,#eef3f8);--soft:light-dark(#5a6878,#a9b6c4);--line:light-dark(#d9e0e8,#2b3a4d);--card:light-dark(#f4f7fa,#152234);--blu:light-dark(#1F3A5F,#8fc1ff)}
+@supports not (color:light-dark(#fff,#000)){:root{color-scheme:light;--bg:#ffffff;--ink:#14202f;--soft:#5a6878;--line:#d9e0e8;--card:#f4f7fa;--blu:#1F3A5F}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -71,10 +72,12 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system
 .go b{display:block;font-size:19px;font-weight:800;line-height:1.3;margin-bottom:4px}
 .go span{display:block;font-size:15px;opacity:.95}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:14px}
-@media (max-width:420px){.grid{gap:10px}.go,.card{padding:14px 12px}.go span,.card p{font-size:14px}}
+
 .card{display:block;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:44px}
-.card h2{margin:0 0 4px;font-size:19px;font-weight:700}
+.card h2{margin:0 0 4px;font-size:19px;font-weight:700;line-height:1.3}
 .card p{margin:0;color:var(--soft);font-size:15px}
+@media (max-width:420px){.grid{gap:10px}.go,.card{padding:14px 10px}.go span,.card p{font-size:14px}.card p{text-wrap:balance}.go b,.card h2{font-size:18px}}
+@media (max-width:350px){.go,.card{padding:12px 6px}.go b,.card h2{font-size:16px}}
 .note{margin:18px 0 0;color:var(--soft);font-size:14px}
 .foot{border-top:1px solid var(--line);margin-top:26px;padding-block:16px 30px;color:var(--soft);font-size:14px}
 .foot b{color:var(--ink)}
@@ -82,7 +85,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system
 </style>
 <main class="wrap main">
 <div class="grid">
-<a class="go" href="abe/" id="prova"><b>Prova ABE</b><span>Scrivi il piano di un progetto: in un tocco vedi la stima corretta e la fascia di rischio</span></a>
+<a class="go" href="abe/" id="prova"><b>Prova ABE</b><span>Scrivi il piano di un progetto: in un tocco vedi la spesa probabile e la scadenza da promettere</span></a>
 <a class="card" href="documentazione/"><h2>Documentazione</h2><p>Il metodo di ABE passo per passo:<br>dati, stima e verifiche</p></a>
 <a class="card" href="script-r/"><h2>Script</h2><p>Il codice R utilizzato per la tesi</p></a>
 <a class="card" href="dati/"><h2>Dati</h2><p>La fonte dei dati e cosa ne è stato fatto</p></a>

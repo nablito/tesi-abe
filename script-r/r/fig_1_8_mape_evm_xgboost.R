@@ -2,7 +2,7 @@
 # Codifica del file: UTF-8
 # Autore: Fabio Frasci
 # fig_1_8_mape_evm_xgboost.R
-# Figura 1.8 – MAPE della stima a finire basata sul CPI e di un modello XGBoost
+# Figura 1.8 – MAPE della stima al completamento basata sul CPI e di un modello XGBoost
 # nelle fasi iniziale e finale di 110 progetti reali.
 # Dati: Narbaev et al. (2024), Table 4, p. 4382. Per XGBoost è riportato
 # l'intervallo tra il valore minimo e massimo delle diverse configurazioni.
@@ -24,7 +24,7 @@ g <- ggplot() +
                colour = pal_tesi[["grigio"]], linewidth = 1.2) +
   geom_segment(data = xgb, aes(x = minimo, xend = massimo, y = fase, yend = fase,
                                colour = "XGBoost con indicatori EVM (intervallo)"),
-               linewidth = 6, lineend = "round") +
+               linewidth = 6, lineend = "butt") +
   geom_point(data = evm, aes(mape, fase, colour = "EAC basato sul CPI"), size = 5) +
   geom_text(data = evm, aes(mape, fase, label = pct2(mape)),
             nudge_y = 0.22, family = font_tesi, size = 3.6, colour = "#000000") +
@@ -41,7 +41,7 @@ g <- ggplot() +
                       guide = "none") +
   scale_x_continuous(labels = function(x) paste0(x, "%"), limits = c(0, 20),
                      expand = expansion(mult = c(0, 0.02))) +
-  labs(x = "Errore medio assoluto percentuale (MAPE)", y = NULL) +
+  labs(x = "Errore percentuale assoluto medio (MAPE)", y = NULL) +
   tema_tesi() +
   theme(panel.grid.major.y = element_blank())
 
