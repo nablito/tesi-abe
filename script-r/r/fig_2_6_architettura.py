@@ -11,6 +11,7 @@
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.font_manager import fontManager
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
 L, H = 13.5, 10.59                       # larghezza e altezza in cm
@@ -20,7 +21,10 @@ PASSO = 0.375                            # interlinea del testo, in cm
 
 NAVY, TEAL, CORAL, AMBRA = "#1F3A5F", "#2A9D8F", "#E76F51", "#D9A03A"
 GRIGIO, TESTO = "#6E7681", "#000000"
-plt.rcParams["font.family"] = "Liberation Serif"
+# Carattere: Liberation Serif o, se manca (Windows), Times New Roman, che ha le stesse metriche
+PRESENTI = {f.name for f in fontManager.ttflist}
+SERIF = next((c for c in ("Liberation Serif", "Times New Roman") if c in PRESENTI), "serif")
+plt.rcParams["font.family"] = SERIF
 
 fig = plt.figure(figsize=(L / 2.54, H / 2.54), dpi=600)
 ax = fig.add_axes([0, 0, 1, 1])

@@ -5,10 +5,13 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
-from matplotlib.font_manager import FontProperties
+from matplotlib.font_manager import FontProperties, fontManager
 
-SER = "/usr/share/fonts/truetype/liberation/LiberationSerif-%s.ttf"
-F_REG, F_BOLD, F_IT = (FontProperties(fname=SER % s) for s in ("Regular", "Bold", "Italic"))
+# Carattere: Liberation Serif o, se manca (Windows), Times New Roman, che ha le stesse metriche
+PRESENTI = {f.name for f in fontManager.ttflist}
+SERIF = next((c for c in ("Liberation Serif", "Times New Roman") if c in PRESENTI), "serif")
+F_REG, F_BOLD, F_IT = (FontProperties(family=SERIF), FontProperties(family=SERIF, weight="bold"),
+                       FontProperties(family=SERIF, style="italic"))
 BLU, VERDE, AMBRA, CORALLO = "#1F3A5F", "#2A9D8F", "#E9B44C", "#E76F51"
 
 
