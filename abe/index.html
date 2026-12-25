@@ -633,8 +633,8 @@ function verdetto(cl,c,g,p){ // le stesse cifre delle schede qui sotto, dette su
   v.innerHTML=`<h2>Quanto puoi fidarti?</h2><div class="vd">
   <div><span class="vd-l">La scadenza</span><b class="vd-r">${q0} volte su 100</b><p>${(w?`Dei ${fmt(w.length)} lavori con una durata simile alla tua (${traTempi(g)}), ${q0} su 100 sono finiti in tempo`:`In media, su 100 ${n}, ${q0} finiscono entro la durata del piano`)+(q0>=D.base?`: il tuo piano regge già ${vv}.`
     :w&&s8==null?`. Per durate così brevi nemmeno il margine più alto di ABE regge ${vv}.`
-    :w&&q1<D.base-4?`.${tb}servirebbero <b>${dd(s8)}</b>${inv}, più dei ${fmt(d)} che bastano in media.`
-    :w&&q1>D.base+4?`.${tb}basterebbero <b>${dd(s8)}</b>${inv}, meno dei ${fmt(d)} che servono in media.`
+    :w&&q1<D.base-4?`.${tb}servirebbero in media <b>${dd(d)}</b>${inv}. Con una durata come la tua, però, si arriva a ${q1} su 100: meglio prevederne di più.`
+    :w&&q1>D.base+4?`.${tb}servirebbero in media <b>${dd(d)}</b>${inv}. Con una durata come la tua si arriva a ${q1} su 100: ne bastano meno.`
     :`.${tb}servirebbero <b>${dd(d)}</b>${inv}.`)}</p></div>
   <div><span class="vd-l">La spesa</span><b class="vd-r">Quasi sempre</b><p>Quasi nessuno spende più del costo previsto, dato che il finanziamento assegnato fa da tetto ai pagamenti. Però <b>${COS[cl].meno} su 100</b> spendono meno.</p></div></div>`;}
 function calcola(){
