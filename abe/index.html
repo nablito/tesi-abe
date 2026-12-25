@@ -97,7 +97,7 @@ select:focus,input:focus,button:focus-visible{outline:3px solid var(--cta);outli
 <main class="wrap main">
 <form class="form" id="f" novalidate>
 <div class="field"><label class="step" for="classe"><span class="n">1</span>Classe del progetto</label>
-<select id="classe"><option value="lavori_pubblici">Lavori pubblici</option><option value="servizi">Servizi</option><option value="investimenti_privati_cofinanziati">Privati cofinanziati</option></select></div>
+<select autocomplete="off" id="classe"><option value="lavori_pubblici">Lavori pubblici</option><option value="servizi">Servizi</option><option value="investimenti_privati_cofinanziati">Privati cofinanziati</option></select></div>
 <div class="field"><label class="step" for="costo"><span class="n">2</span>Costo pianificato</label>
 <div class="num"><input id="costo" inputmode="decimal" autocomplete="off" value="100.000"><span>€</span></div></div>
 <div class="field"><label class="step" for="durata"><span class="n">3</span>Durata pianificata</label>
@@ -213,10 +213,10 @@ select:focus,input:focus,button:focus-visible{outline:3px solid var(--cta);outli
 #comune{width:100%;height:48px;font-size:17px;text-align:center}
 #comune::placeholder{color:var(--soft);font-weight:500}
 .sugg{display:grid;gap:4px;margin-top:6px}.sugg:empty{display:none}
-.sg{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px/1.25 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;text-align:left}
+.sg{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px/1.25 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;text-align:left}
 .sg span{color:var(--soft);font-weight:500;font-size:13px;white-space:nowrap}
 .sg:hover,.sg:focus-visible{border-color:var(--blu)}
-.sugg .vuoto{font-size:13px;color:var(--soft);line-height:1.4;margin:2px 0 0}
+.sugg .vuoto{font-size:13px;font-weight:500;color:var(--soft);line-height:1.4;margin:2px 0 0;white-space:normal}
 #lavcom .box{margin-top:10px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:15px}
 .lc-tit{color:var(--ink);margin-bottom:8px;text-align:center}.lc-tit b{color:var(--blu)}
 .lc-list{display:grid;gap:4px;max-height:300px;overflow-y:auto;overscroll-behavior:contain}
@@ -336,6 +336,7 @@ const $=id=>document.getElementById(id);
 const fmt=(x,d=0)=>{let [i,f]=Math.abs(x).toFixed(d).split(".");i=i.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0&&Number(i.replace(/\./g,""))+Number(f||0)>0?"−":"")+i+(f?","+f:"")};
 window.ABE.fmt=fmt;
 $("ancora").addEventListener("click",()=>vai($("f")));
+addEventListener("pageshow",()=>setTimeout(()=>{if(ULT&&!document.querySelector(".res").classList.contains("vecchio")&&$("classe").value!==ULT[0])$("classe").value=ULT[0];},0)); // tornando indietro il browser può rimettere la classe di prima: campi e risultati restano uguali
 const leggi=s=>{let t=String(s).trim().replace(/\s|€|'|’/g,"");if(!/^\d[\d.,]*$/.test(t))return NaN;
   if(/^\d{1,3}([.,])\d{3}(\1\d{3})*$/.test(t))t=t.replace(/[.,]/g,"");else if(/^\d{1,3}(,\d{3})+\.\d+$/.test(t))t=t.replace(/,/g,"");else if(t.includes(","))t=t.replace(/\./g,"").replace(",",".");return Number(t)};
 const MULT=[[/^(miliard[oi]|mld)$/,1e9],[/^(milion[ei]|mln)$/,1e6],[/^(mila|k)$/,1e3]];
@@ -386,10 +387,10 @@ function programma(v){const [mu,t2]=PAR.lavori_pubblici.costo,P=v.reduce((a,x)=>
   const vA=fmt(Math.abs(eA),1),vP=fmt(Math.abs(eP),1);
   return `<div class="prog"><h3>Quanto si spende in tutto?</h3><p class="pg-i">I 100 lavori sommati, come un unico programma:</p>
   ${rg("Previsti",P,"pg-p",`<small>errore ${sg(eP)}</small>`)}${rg("Stimati da ABE",A,"pg-a",`<small>errore ${sg(eA)}</small>`)}${rg("Spesi davvero",E,"pg-e","")}
-  <p>${vA===vP?"Qui ABE e il piano sbagliano uguale.":Math.abs(eA)<Math.abs(eP)?"<b>ABE è più vicino</b> alla spesa vera: succede circa 86 volte su 100.":"Questa volta è più vicino il piano: succede circa 14 volte su 100."} ${eP>0?`Seguendo il piano, resterebbero fermi ${mil(P-E)}.`:""}</p>
+  <p>${vA===vP?"Qui ABE e il piano sbagliano uguale.":Math.abs(eA)<Math.abs(eP)?"<b>ABE è più vicino</b> alla spesa vera: succede circa 86 volte su 100.":"Questa volta è più vicino il piano: succede circa 14 volte su 100."} ${P-E>=5e4?`Seguendo il piano, resterebbero fermi ${mil(P-E)}.`:""}</p>
   <details class="perche"><summary><span>Perché qui ABE corregge di più?</span></summary><p>Sul singolo lavoro ABE toglie l’<b>${fmt((1-Math.exp(stima(1,"lavori_pubblici","costo").peso*(mu+t2/2)))*100,1)}%</b>, sul totale il <b>${fmt((1-Math.exp(PESO_PROG*(mu+t2/2)))*100,1)}%</b>. Su un lavoro solo lo storico dice poco e il piano pesa di più. Su molti lavori insieme gli scostamenti in parte si compensano: conta la media, che lo storico conosce bene, e il suo peso sale dal ${fmt(stima(1,"lavori_pubblici","costo").peso*100)}% al ${fmt(PESO_PROG*100)}%.</p><p class="pq-n">Par. 3.6 della tesi.</p></details></div>`;}
 const rec=x=>[TEST.c[x[0]],TEST.r[x[1]],x[2],x[3],x[4],x[5],IDX.get(x)]; // l’ultimo è la riga di TEST, per il titolo
-function segnaEstr(){for(const b of document.querySelectorAll("#estratti .chip"))b.setAttribute("aria-pressed",String(exAttivo===ESTR[+b.dataset.k]));}
+function segnaEstr(){for(const b of document.querySelectorAll("#estratti .chip"))b.setAttribute("aria-pressed",String(exAttivo===ESTR[+b.dataset.k]));for(const b of document.querySelectorAll(".cento button"))b.classList.toggle("sel",!!exAttivo&&exAttivo===CENTO[+b.dataset.v]);} // il quadratino resta segnato solo finché il suo lavoro è aperto
 const estrai=()=>{
   const idx=new Set();while(idx.size<100)idx.add(Math.floor(Math.random()*TUTTI));
   const v=[...idx].map(i=>TEST.d[i]);
@@ -399,20 +400,19 @@ const estrai=()=>{
   const t0=v.filter(x=>x[5]<=x[4]).length,t1=v.filter(x=>x[5]<=scadenza(x[4],KS)).length;
   $("estratti").innerHTML=`<div class="box"><div class="entro"><h3>La promessa di ABE regge?</h3>
   <div class="esi"><span>Promessi in tempo</span><b>circa 80 su 100</b></div><div class="esi"><span>Finiti in tempo</span><b>${t1} su 100</b></div>
-  <p>Con la durata del piano erano ${t0}. Il margine (+${fmt((KS-1)*100)}%) ABE lo ha ricavato da altri lavori: questi non li aveva mai visti.</p>
+  <p>Con la durata del piano erano ${t0}. Il margine (+${fmt((KS-1)*100)}%) ABE lo ha ricavato da altri lavori: questi non li aveva mai visti. Il risultato cambia a ogni estrazione: di solito è <span class="nb">tra 73 e 86.</span></p>
   <div class="cento">${v.map((x,k)=>`<button type="button" data-v="${k}" class="${x[5]<=x[4]?"c1":x[5]<=scadenza(x[4],KS)?"c2":"c3"}" aria-label="${(nome(x)+", "+(x[5]<=x[4]?"finito entro la durata del piano":x[5]<=scadenza(x[4],KS)?"finito entro la scadenza di ABE":"finito più tardi")).replace(/"/g,"")}"></button>`).join("")}</div>
   <div class="cl"><span><i class="c1"></i>entro il piano</span><span><i class="c2"></i>entro la scadenza di ABE</span><span><i class="c3"></i>più tardi</span></div>
   <small>Ogni quadratino è un lavoro vero: toccane uno per aprirlo.</small></div>
   ${programma(v)}<div class="fsc"><h3>Quanti sono dentro la fascia?</h3><p>La fascia di ABE deve contenere l’esito reale circa 95 volte su 100.</p></div><div class="conti"><b class="etq">Costo:</b><b class="num e-v">${100-fc.length}</b><span class="e-v txt">dentro la fascia</span><b class="num ${fc.length?"e-r":""}">${fc.length}</b><span class="txt ${fc.length?"e-r":""}">fuori</span>
   <b class="etq">Durata:</b><b class="num e-v">${100-fd.length}</b><span class="e-v txt">dentro la fascia</span><b class="num ${fd.length?"e-r":""}">${fd.length}</b><span class="txt ${fd.length?"e-r":""}">fuori</span></div>
-  ${ESTR.length?`<p>Lavori fuori dalla fascia:</p><div class="chips">${ESTR.map((x,k)=>`<button type="button" class="chip" data-k="${k}" aria-pressed="false">${nome(x)}</button>`).join("")}</div>`:`<p>Questa volta nessun lavoro è uscito dalla fascia: riprova.</p>`}
+  ${ESTR.length?`<p>Lavori fuori dalla fascia:</p><div class="chips">${ESTR.map((x,k)=>`<button type="button" class="chip" data-k="${k}" aria-pressed="false">${nome(x)}</button>`).join("")}</div>`:`<p>Questa volta nessun lavoro è uscito dalla fascia.</p>`}
   <div class="tot">Estrazione casuale: su tutti i ${fmt(TUTTI)} lavori pubblici conclusi che ABE non ha mai visto, il costo finale cade nella fascia nel ${fmt(TOTC/TUTTI*100,1)}% dei casi, la durata nel ${fmt(TOTD/TUTTI*100,1)}%. Finisce in tempo il ${fmt(ENTROP/TUTTI*100,1)}% con la durata del piano e il ${fmt(ENTROS/TUTTI*100,1)}% con la scadenza di ABE. Nella scheda della durata leggi 66 e 80: lì si contano tutti i 13.895 lavori del test con le date, anche quelli con pagamenti ancora aperti (par. 3.6).</div></div>`;
   regola();
 };
 $("estrai").addEventListener("click",()=>quando($("estrai"),()=>{estrai();if($("estratti").getBoundingClientRect().top>innerHeight*.65)vai($("estrai"));})); // se il risultato resta sotto lo schermo si porta su
 $("invito-b").addEventListener("click",()=>{vai($("estrai"));quando($("estrai"),estrai);});
 $("estratti").addEventListener("click",e=>{const b=e.target.closest(".chip,.cento button");if(!b)return;const p=b.dataset.v?CENTO[+b.dataset.v]:ESTR[+b.dataset.k];
-  for(const q of document.querySelectorAll(".cento button"))q.classList.toggle("sel",q===b);
   scelto=-1;exAttivo=p;$("classe").value="lavori_pubblici";$("costo").value=fmt(p[2],p[2]%1?2:0);$("durata").value=fmt(p[4]);segna();segnaEstr();segnaCom();calcola();mostra();});
 
 // ricerca per comune: solo i lavori del test (mai visti da ABE); l'elenco mostra solo il piano, non l'esito
@@ -424,7 +424,7 @@ function segnaCom(){for(const b of document.querySelectorAll("#lavcom .lc-r"))b.
 function suggerisci(){const q=norm($("comune").value.trim());const box=$("sugg");
   if(q.length<2){box.innerHTML="";return;}
   if(!TEST){box.innerHTML="";quando($("comune"),suggerisci);return;}
-  const r=[];for(const g of GRUPPI){const p=g.n.startsWith(q)?0:g.n.split(/[\s'\-]+/).some(w=>w.startsWith(q))?1:g.n.includes(q)?2:-1;if(p>=0)r.push([p,g]);}
+  const Q=q.split(/[^a-z0-9]+/).filter(Boolean),qq=Q.join(""),r=[];if(!Q.length){box.innerHTML="";return;}for(const g of GRUPPI){const W=g.n.split(/[^a-z0-9]+/),p=g.n.startsWith(q)?0:W.some(w=>w.startsWith(q))?1:g.n.includes(q)?2:Q.every(t=>W.some(w=>w.startsWith(t)))?3:qq.length>3&&W.join("").includes(qq)?4:-1;if(p>=0)r.push([p,g]);} // anche «reggio emilia», «l aquila», «laquila»
   r.sort((a,b)=>a[0]-b[0]||a[1].nome.localeCompare(b[1].nome,"it")||a[1].reg.localeCompare(b[1].reg,"it"));
   box.innerHTML=r.length?r.slice(0,8).map(([,g])=>`<button type="button" class="sg" role="option" data-g="${GRUPPI.indexOf(g)}"><b>${g.nome}</b><span>${g.reg} · ${lav(g.idx.length)}</span></button>`).join("")
     :`<p class="vuoto">Nessun comune trovato con questo nome. I lavori che ABE non ha mai visto sono solo una parte di quelli conclusi: molti comuni piccoli non ci sono.</p>`;}
@@ -467,17 +467,17 @@ function commento(piano,r,reale,metrica,unita,ex){ // lavori veri: una frase bre
   const verbo=metrica==="costo"?(dpA<0?"abbassato":"alzato"):(dpA>0?"allungato":"accorciato"),abe=`ABE aveva ${verbo} il piano ${artA}<b class="${colA}">${tA}%</b>`;
   const giusta=fatto=>`${abe}: ${fatto}, ${forte?"ma meno di così":"e ABE si è avvicinato all’esito"}.`; // ABE corregge nello stesso verso dell’esito
   if(metrica==="costo"){
-    if(quasi){L.push(`Il lavoro è costato quasi quanto previsto: ${q(dr)} in ${dr<0?"meno":"più"}.`);if(!abeNeutro)L.push(`${abe}, ma qui il costo è rimasto quasi quello previsto.`);}
-    else if(ugu){L.push("Il lavoro è costato quanto previsto.");if(!abeNeutro)L.push(`${abe}, ma qui il costo è rimasto quello previsto.`);}
+    if(quasi){L.push(`Il lavoro è costato quasi quanto previsto: ${q(dr)} in ${dr<0?"meno":"più"}.`);if(!abeNeutro)L.push(`${abe}, ma qui non serviva.`);}
+    else if(ugu){L.push("Il lavoro è costato quanto previsto.");if(!abeNeutro)L.push(`${abe}, ma qui non serviva.`);}
     else if(dr<0&&dentro){L.push(`Il lavoro è costato ${qd} meno del previsto ${pc}.`);if(!abeNeutro)L.push(dpA<0?giusta("il costo è sceso davvero"):`${abe}, ma qui il costo è sceso.`);}
     else if(dr<0)L.push(`Il lavoro è costato ${qd} meno del previsto ${pc}: molto meno di quanto la fascia considerava possibile.`,`Succede ${nel(F.giu)} dei lavori pubblici conclusi.`);
-    else if(!dentro){L.push(`Il lavoro è costato ${qd} più del previsto ${pc}: oltre la fascia${hiPiano?", che indicava che il costo difficilmente avrebbe superato il piano":""}.`);if(!abeNeutro)L.push(dpA<0?`${abe}, ma qui il costo è salito.`:giusta("il costo è salito davvero"));L.push(`Succede ${nel(F.su)} dei lavori pubblici conclusi.`);}
+    else if(!dentro){L.push(`Il lavoro è costato ${qd} più del previsto ${pc}: oltre la fascia.${hiPiano?" Per ABE il costo difficilmente avrebbe superato il piano.":""}`);if(!abeNeutro)L.push(dpA<0?`${abe}, ma qui il costo è salito.`:giusta("il costo è salito davvero"));L.push(`Succede ${nel(F.su)} dei lavori pubblici conclusi.`);}
     else L.push(`Il lavoro è costato ${qd} più del previsto ${pc}.`,"La fascia lo considerava possibile.");
   }else{
-    if(ugu){L.push("Il lavoro è finito nei tempi previsti.","La fascia era larga, cioè la durata era molto incerta, ma il piano è stato rispettato.");if(!abeNeutro)L.push(dpA>0?`${abe}, ma qui il lavoro non ha ritardato.`:`${abe}, ma qui il lavoro non è finito in anticipo.`);}
+    if(ugu){L.push("Il lavoro è finito nei tempi previsti.","La fascia era larga, cioè la durata era molto incerta, ma il piano è stato rispettato.");if(!abeNeutro)L.push(`${abe}, ma qui non serviva.`);}
     else if(dr>0&&dentro){if(dpA>0&&reale<=r.stima*(1+1e-9))L.push(`Il lavoro è finito con ${qd} di ritardo ${pc}.`,`${abe}, abbastanza da coprire questo ritardo.`);
       else L.push(`Il lavoro è finito con ${qd} di ritardo ${pc}.`,"Né il piano né ABE l’avevano previsto, ma la fascia sì: un ritardo così era tra i casi possibili.");}
-    else if(dr<0&&dentro){L.push(`Il lavoro è finito ${qd} prima del previsto ${pc}.`,"Anche questo la fascia lo considerava possibile.");if(!abeNeutro)L.push(dpA>0?`${abe}, ma qui il lavoro non ha ritardato.`:giusta("il lavoro è finito davvero prima"));}
+    else if(dr<0&&dentro){L.push(`Il lavoro è finito ${qd} prima del previsto ${pc}.`,"La fascia lo considerava possibile.");if(!abeNeutro)L.push(dpA>0?`${abe}, ma qui non serviva.`:giusta("il lavoro è finito davvero prima"));}
     else if(dr>0)L.push(`Il lavoro è finito con ${qd} di ritardo ${pc}: più di quanto la fascia considerava possibile.`,`Succede ${nel(F.su)} dei lavori pubblici conclusi.`);
     else L.push(`Il lavoro è finito ${qd} prima del previsto ${pc}: molto prima di quanto la fascia considerava possibile.`,`Succede ${nel(F.giu)} dei lavori pubblici conclusi.`);
   }
@@ -517,7 +517,7 @@ function blocco(g,reale){ // quale scadenza promettere: si sceglie il livello, s
   <p class="sc-s" id="sc-s"></p></div>`;}
 function livello(g,reale){const cl=$("classe").value,D=DUR[cl],el=$("liv");
   const via=()=>{const l=+el.value,k=kd(cl,l),d=k===1?Math.round(g):scadenza(g,k),dd=x=>fmt(x)+(x===1?" giorno":" giorni"),ma=l%10?`${l} volte su 100`:`${l/10} volte su 10`,p=(d-g)/g*100;
-    $("sc-g").textContent=dd(d);$("sc-m").textContent=[mesi(d),k===1?"la durata del piano":"+"+fmt((k-1)*100)+"% sul piano"].filter(Boolean).join(", ");
+    $("sc-g").textContent=dd(d);$("sc-m").textContent=[mesi(d),k===1?"la durata del piano":"+"+fmt((k-1)*100)+"% sul piano"+(Math.abs(p-(k-1)*100)>5?", arrotondato al giorno":"")].filter(Boolean).join(", ");
     document.querySelectorAll("#c-durata .punti i").forEach((x,i)=>x.className=i<l?"si":"");
     $("sc-f").innerHTML=`Così, in media, ${reale!=null?"si finisce":"finisci"} in tempo <b class="nb">${ma}</b>.`;
     $("sc-si").textContent=l;$("sc-no").textContent=100-l;
@@ -561,7 +561,7 @@ function spesa(P,reale){const cl=$("classe").value,C=COS[cl],m=100-C.meno-C.tutt
 
 function avviso(cl,c,g,vero){const T=TIPICI[cl],f=(x,[a,b])=>x<a||x>b,A=[];
   if(f(c,T.costo))A.push(`un costo tra ${fmt(T.costo[0])} e ${fmt(T.costo[1])} €`);if(f(g,T.durata))A.push(`una durata tra ${fmt(T.durata[0])} e ${fmt(T.durata[1])} giorni`);
-  return A.length?`<span class="avv"><b>Attenzione:</b> 98 progetti su 100 di questa classe hanno ${A.join(" e ")}. ${vero?"Questo è fuori: in OpenCoesione è registrato così, ma qui la stima è poco affidabile.":"Il tuo è fuori: qui la stima è poco affidabile."}</span>`:"";}
+  return A.length?`<span class="avv"><b>Attenzione:</b> 98 progetti su 100 di questa classe hanno ${A.join(" e, sempre 98 su 100, ")}. ${vero?"Questo è fuori: in OpenCoesione è registrato così, ma qui la stima è poco affidabile.":"Il tuo è fuori: qui la stima è poco affidabile."}</span>`:"";}
 /* Testo giustificato senza parole spezzate e senza buchi: gli a capo si scelgono sull'intero capoverso
    (la combinazione con gli spazi più regolari), poi il browser giustifica ogni riga. Se lo script non parte resta il giustificato normale. */
 function giustifica(scelti){
@@ -631,7 +631,7 @@ function verdetto(cl,c,g,p){ // le stesse cifre delle schede qui sotto, dette su
   const v=$("verd"),D=DUR[cl],n=NOMI[cl],si=!p&&!avviso(cl,c,g);v.hidden=!si;if(!si){v.innerHTML="";return;}
   const k=kd(cl,D.base),d=scadenza(g,k),dd=x=>fmt(x)+(x===1?" giorno":" giorni"),w=simili(cl,g),q0=w?inTempo(w,1):D.piano,q1=w?inTempo(w,k):D.base,s8=w?per80(w,cl,g,D.base):null,vv=`${D.base/10} volte su 10`,tb=` <b>Ti basta?</b> Per una scadenza che regga ${vv} `,inv=` invece di ${fmt(g)}`;
   v.innerHTML=`<h2>Quanto puoi fidarti?</h2><div class="vd">
-  <div><span class="vd-l">La scadenza</span><b class="vd-r">${q0} volte su 100</b><p>${(w?`Dei ${fmt(w.length)} lavori con una durata simile alla tua (${traTempi(g)}), ${q0} su 100 sono finiti in tempo`:`In media, su 100 ${n}, ${q0} finiscono entro la durata del piano`)+(q0>=D.base?`: il tuo piano regge già ${vv}.`
+  <div><span class="vd-l">La scadenza</span><b class="vd-r">${q0} volte su 100</b><p>${(w?`Dei ${fmt(w.length)} lavori con una durata simile alla tua (${traTempi(g)}), ${q0} su 100 sono finiti in tempo`:`In media, su 100 ${n}, ${q0} finiscono entro la durata del piano`)+(q0>=D.base?`: il tuo piano regge già ${vv}. I ${fmt(d)} giorni che servono in media per te sono troppi.`
     :w&&s8==null?`. Per durate così brevi nemmeno il margine più alto di ABE regge ${vv}.`
     :w&&q1<D.base-4?`.${tb}servirebbero in media <b>${dd(d)}</b>${inv}. Con una durata come la tua, però, si arriva a ${q1} su 100: meglio prevederne di più.`
     :w&&q1>D.base+4?`.${tb}servirebbero in media <b>${dd(d)}</b>${inv}. Con una durata come la tua si arriva a ${q1} su 100: ne bastano meno.`
@@ -648,7 +648,7 @@ function calcola(){
   const rc=stima(c,classe,"costo"),rd=stima(g,classe,"durata"),p=exAttivo;
   const tl=p&&p[6]>=0?TIT[p[6]]:null,th=$("titlav");
   if(tl){const t=tl[0],corto=t.length>200?t.slice(0,t.lastIndexOf(" ",195))+"…":t;th.textContent=corto;th.title=t;th.hidden=false;}else{th.textContent="";th.hidden=true;}
-  $("ctx").innerHTML=p?`Lavoro pubblico concluso ${p[0]?(p[0].includes("ambito nazionale")?`in <b class="dove">${p[1]}</b>, di ambito nazionale`:`${/^[AaÀà]/.test(p[0])?"ad":"a"} <b class="dove">${p[0]} (${p[1]})</b>`):`in <b class="dove">${p[1]}</b> (comune non indicato)`}, confrontato con lo storico dei <b>lavori pubblici</b>.${avviso(classe,c,g,true)}`
+  $("ctx").innerHTML=p?`Lavoro pubblico concluso ${p[0]?(p[0].includes("ambito nazionale")?`in <b class="dove">${p[1]}</b>, di ambito nazionale`:`${/^[AaÀà]/.test(p[0])?"ad":"a"} <b class="dove">${p[0]} (${p[1]})</b>`):p[1]==="Ambito Nazionale"?`di <b class="dove">ambito nazionale</b>`:`${p[1]==="Marche"?"nelle":"in"} <b class="dove">${p[1]}</b> (comune non indicato)`}, confrontato con lo storico dei <b>lavori pubblici</b>.${avviso(classe,c,g,true)}`
     :`Piano confrontato con lo storico di <b>${fmt(STORICO[classe])} ${NOMI[classe]}</b> di OpenCoesione.${avviso(classe,c,g)}`;
   schedaOC(tl,p);ULT=[classe,c,g,p];verdetto(...ULT);
   scheda($("c-costo"),"Costo a completamento",c,rc,"€",p?p[3]:null,"costo",p);
