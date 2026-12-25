@@ -102,16 +102,16 @@ select:focus,input:focus,button:focus-visible{outline:3px solid var(--cta);outli
 <div class="num"><input id="durata" aria-describedby="aiuto" inputmode="numeric" autocomplete="off" value="365"><span>giorni</span></div><p class="aiuto" id="aiuto">Dall’avvio del progetto alla fine, non solo i lavori</p><p class="conv" id="conv" aria-live="polite" hidden></p></div>
 <button class="go" id="go" type="submit">Calcola la stima</button>
 <p class="err" id="err" role="alert"></p>
-<div class="veri"><div class="oppure">OPPURE</div><p>Prova un lavoro pubblico vero:</p>
+<div class="veri"><div class="oppure">OPPURE</div><p>Metti ABE alla prova:</p>
+<button type="button" class="estrai" id="estrai">Estrai 100 lavori a caso</button>
+<div id="estratti" aria-live="polite"></div>
+<div class="oppure">OPPURE</div><p>Prova un lavoro pubblico vero:</p>
 <div class="chips" id="chips"></div>
 <small>Dieci lavori conclusi, estratti a caso tra quelli che ABE non ha mai visto (Tabella 3.3): selezionane uno per vederne l’esito.</small>
 <div class="oppure">OPPURE</div><p>Cerca i lavori di un comune:</p>
 <input id="comune" type="search" autocomplete="off" spellcheck="false" placeholder="Scrivi il nome del comune" aria-label="Nome del comune" aria-controls="sugg">
 <div id="sugg" class="sugg" role="listbox" aria-label="Comuni trovati"></div>
-<div id="lavcom" aria-live="polite"></div>
-<div class="oppure">OPPURE</div>
-<button type="button" class="estrai" id="estrai">Estrai 100 lavori a caso</button>
-<div id="estratti" aria-live="polite"></div></div>
+<div id="lavcom" aria-live="polite"></div></div>
 </form>
 <script>document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();window.abePrima=true;});</script>
 
@@ -168,7 +168,7 @@ select:focus,input:focus,button:focus-visible{outline:3px solid var(--cta);outli
 .box2 .val.big.e-v{color:#15803d;color:light-dark(#15803d,#4ade80)}.box2 .val.big.e-r{color:#b91c1c;color:light-dark(#b91c1c,#f87171)}
 .spieg{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px;margin-top:12px}
 .spieg .corr{margin-top:0}
-.spieg .say{margin:0}
+.spieg .say{margin:0}.say.ris{margin-top:2px}
 .spieg .ends{margin-top:6px}
 .info{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--blu);background:transparent;color:var(--blu);font:800 16px/1 Georgia,"Times New Roman",serif;font-style:italic;cursor:pointer;padding:0}
 .info[aria-expanded="true"]{background:var(--blu);color:var(--card)}
@@ -185,6 +185,7 @@ select:focus,input:focus,button:focus-visible{outline:3px solid var(--cta);outli
 .estrai{margin-top:0;width:100%;height:58px;border:0;border-radius:12px;background:var(--cta);color:var(--ctaink);font:800 20px/1 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 0 #b5531a;display:flex;align-items:center;justify-content:center}
 .estrai:hover{filter:brightness(1.06)}
 .estrai:active{transform:translateY(2px);box-shadow:0 1px 0 #b5531a}
+#estratti+.oppure{margin-top:20px}
 #estratti .box{margin-top:10px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:15px}
 #estratti .box p{margin:0 0 6px;white-space:normal;text-align:left;color:var(--ink);font-weight:400}
 #estratti .conti{display:grid;grid-template-columns:max-content max-content max-content max-content max-content;column-gap:0;row-gap:4px;align-items:baseline;margin-bottom:8px;color:var(--ink)}
@@ -366,7 +367,7 @@ for(const id of ["classe","costo","durata"])$(id).addEventListener("input",()=>{
 $("f").addEventListener("submit",e=>{e.preventDefault();calcola();mostra();});
 const unaColonna=()=>getComputedStyle(document.querySelector(".main")).gridTemplateColumns.split(" ").length<2;
 const vai=el=>el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
-function mostra(){if($("err").textContent||!unaColonna())return;if(document.activeElement)document.activeElement.blur();vai($("testa"));} // solo sul telefono e solo dopo un tocco: il risultato sta sotto il modulo
+function mostra(){if($("err").textContent)return;const t=$("testa").getBoundingClientRect().top;if(unaColonna()){if(document.activeElement)document.activeElement.blur();vai($("testa"));}else if(t<0||t>innerHeight*.6)vai($("testa"));} // solo dopo un tocco: sul telefono il risultato sta sotto il modulo, al computer si scorre solo se è fuori dallo schermo
 // I dati dei lavori veri (titoli e schede OpenCoesione compresi) sono in fondo alla pagina: il calcolo è pronto prima che arrivino
 let TEST=null,TIT=null,TUTTI=0,TOTC=0,TOTD=0,FUORID={su:0,giu:0},FUORIC={su:0,giu:0},ENTROP=0,ENTROS=0,IDX=new Map(),GRUPPI=[],CODA=null;
 function quando(el,fn){if(TEST){fn();return;}CODA=fn;for(const x of document.querySelectorAll(".car"))x.remove();const a=document.createElement("p");a.className="car";a.setAttribute("role","status");a.textContent="Sto caricando i lavori veri…";el.after(a);}
@@ -401,7 +402,7 @@ const estrai=()=>{
   <div class="tot">Estrazione casuale: su tutti i ${fmt(TUTTI)} lavori pubblici conclusi che ABE non ha mai visto, il costo finale cade nella fascia nel ${fmt(TOTC/TUTTI*100,1)}% dei casi, la durata nel ${fmt(TOTD/TUTTI*100,1)}%. Finisce in tempo il ${fmt(ENTROP/TUTTI*100,1)}% con la durata del piano e il ${fmt(ENTROS/TUTTI*100,1)}% con la scadenza di ABE. Nella scheda della durata leggi 66 e 80: lì si contano tutti i 13.895 lavori del test con le date, anche quelli con pagamenti ancora aperti (par. 3.6).</div></div>`;
   regola();
 };
-$("estrai").addEventListener("click",()=>quando($("estrai"),estrai));
+$("estrai").addEventListener("click",()=>quando($("estrai"),()=>{estrai();if($("estratti").getBoundingClientRect().top>innerHeight*.65)vai($("estrai"));})); // se il risultato resta sotto lo schermo si porta su
 $("invito-b").addEventListener("click",()=>{vai($("estrai"));quando($("estrai"),estrai);});
 $("estratti").addEventListener("click",e=>{const b=e.target.closest(".chip,.cento button");if(!b)return;const p=b.dataset.v?CENTO[+b.dataset.v]:ESTR[+b.dataset.k];
   for(const q of document.querySelectorAll(".cento button"))q.classList.toggle("sel",q===b);
@@ -526,11 +527,11 @@ function scheda(el,titolo,piano,r,u,reale,metrica,ex){
   const mk=`<div class="pl-line" style="left:${pos(piano)}%"></div><div class="ab-dot" style="left:${pos(r.stima)}%"></div>`+(reale!=null&&reale>0?`<div class="re-dia" style="left:${pos(reale)}%"></div>`:"");
   const leg=`<div class="leg"><span><i class="lg-pl"></i>piano</span><span><i class="lg-ab"></i>stima ABE</span>${reale!=null?`<span><i class="lg-re"></i>esito reale</span>`:""}${metrica==="costo"?`<span><i class="lg-band f80"></i>8 casi su 10</span>`:""}<span><i class="lg-band"></i>${metrica==="costo"?"95 casi su 100":"fascia dei 95 casi su 100"}</span></div>`;
   let frase;
-  if(metrica==="costo"&&hi<=piano*1.005)frase=`<b>Perché la spesa non supera il piano?</b>  Qui il costo previsto è il finanziamento assegnato, che fa da tetto ai pagamenti. Un progetto può costare di più, ma in questi dati l’aumento non si vede.${$("classe").value.startsWith("inv")?" Inoltre il costo finale comprende solo i pagamenti pubblici, non la quota privata.":""}`;
+  if(metrica==="costo"&&hi<=piano*1.005)frase=`<b>Perché la spesa non supera il piano?</b></p><p class="say ris">Il costo del piano è la somma finanziata, e oltre quella cifra di norma non si paga. Un progetto può costare di più, ma l’aumento non compare in questi dati.${$("classe").value.startsWith("inv")?" Inoltre il costo finale comprende solo i pagamenti pubblici, non la quota privata.":""}`;
   else{const rl=lo/piano,m=hi/piano,n=Math.round(m),h=Math.round(m*2)/2;
     const basso=rl<0.095?"meno di un decimo":rl<0.15?"circa un decimo":rl<0.3?"circa un quinto":rl<0.4?"circa un terzo":rl<0.6?"circa la metà":"il "+fmt(rl*100)+"%";
     const alto=(n-m>=0&&n-m<=0.3)?`quasi ${n} volte`:(h%1?`circa ${Math.floor(h)} volte e mezzo`:`circa ${h} volte`);
-    frase=`<b>Perché è così larga?</b> Perché deve contenere quasi tutti i casi, anche i più estremi: da ${basso} a ${alto} la durata pianificata. Inoltre è la stessa, in proporzione, per tutti ${$("classe").value.startsWith("inv")?"gli":"i"} ${NOMI[$("classe").value]}, piccoli e grandi. Per decidere serve la scadenza qui sopra.`;}
+    frase=`<b>Perché è così larga?</b></p><p class="say ris">Perché deve contenere quasi tutti i casi, anche i più estremi: da ${basso} a ${alto} la durata pianificata. Inoltre è la stessa, in proporzione, per tutti ${$("classe").value.startsWith("inv")?"gli":"i"} ${NOMI[$("classe").value]}, piccoli e grandi. Per decidere serve la scadenza qui sopra.`;}
   let riga="";
   const neutro=Math.abs(dp)<1||fmt(Math.abs(d))==="0",ccl=neutro?"":d<0?"e-v":(metrica==="costo"?dp<=10:dp<=25)?"e-o":"e-r",esA=ccl?" "+ccl:" neutro"; // verde se conviene, arancione/rosso se no, bianco se uguale
   let tip2="",box3="",fas="";if(reale!=null){const c=commento(piano,r,reale,metrica,unita,ex);frase=c.frase;riga=c.lista;tip2=c.tip;fas=": "+c.fas;box3=`<div class="box2"><span class="lab">Esito reale</span><span class="val ${c.cls}">${fmt(reale)}${un(reale)}</span><span class="sub">${c.sub}</span></div>`;}
@@ -622,9 +623,9 @@ function verdetto(cl,c,g,p){ // le stesse cifre delle schede qui sotto, dette su
   const v=$("verd"),D=DUR[cl],n=NOMI[cl],si=!p&&!avviso(cl,c,g);v.hidden=!si;if(!si){v.innerHTML="";return;}
   const k=kd(cl,D.base),d=scadenza(g,k),dd=x=>fmt(x)+(x===1?" giorno":" giorni"),w=simili(cl,g),q0=w?inTempo(w,1):D.piano,q1=w?inTempo(w,k):D.base;
   v.innerHTML=`<h2>Quanto puoi fidarti?</h2><div class="vd">
-  <div><span class="vd-l">La scadenza</span><b class="vd-r">${q0} volte su 100</b><p>${w?`Tra ${fmt(w.length)} lavori con una durata simile alla tua (${traTempi(g)}), ${q0} su 100 hanno rispettato il piano. Con il margine di ABE, <b>${dd(d)}</b> invece di ${fmt(g)}, ${q1>q0?`salgono a <b>${q1}</b>`:`restano <b>${q1}</b>`}.${q1<D.base-4?` È meno degli ${D.base} della media: qui serve più prudenza.`:""}`
+  <div><span class="vd-l">La scadenza</span><b class="vd-r">${q0} volte su 100</b><p>${w?`Dei ${fmt(w.length)} lavori con una durata simile alla tua (${traTempi(g)}), ${q0} su 100 sono finiti in tempo. Con i giorni in più consigliati da ABE ${q1>q0?"sarebbero stati":"sarebbero rimasti"} <b>${q1} su 100</b>: per te vuol dire <b>${dd(d)}</b> invece di ${fmt(g)}.${q1<D.base-4?` Di solito con questo margine si arriva a ${D.base} su 100: qui serve più prudenza.`:""}`
     :`In media, su 100 ${n}, ${D.piano} finiscono entro la durata del piano. Per arrivare a ${D.base} servono <b>${dd(d)}</b> invece di ${fmt(g)}.`}</p></div>
-  <div><span class="vd-l">La spesa</span><b class="vd-r">Quasi sempre</b><p>Quasi nessuno spende più del costo previsto, che in questi dati è il finanziamento assegnato.</p></div></div>`;}
+  <div><span class="vd-l">La spesa</span><b class="vd-r">Quasi sempre</b><p>Quasi nessuno spende più del costo previsto, dato che il finanziamento assegnato fa da tetto ai pagamenti.</p></div></div>`;}
 function calcola(){
   const classe=$("classe").value,c=euro($("costo").value),g=giorni($("durata").value);
   if(!(c>=1)){$("err").textContent="Scrivi il costo in euro: per esempio 100.000.";return false;}
