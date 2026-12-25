@@ -48,13 +48,18 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system
 .inst .leg{justify-content:center}
 .head.fit h1,.head.fit .sub{white-space:nowrap}
 .inst{margin-top:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 16px 12px}
-.inst .row{position:relative;height:34px}
-.inst .band{position:absolute;top:10px;height:14px;border-radius:7px;background:#8fc1ff;opacity:.55;left:6%;width:78%}
-.inst .ax{position:absolute;left:0;right:0;top:16px;height:2px;background:rgba(255,255,255,.25)}
-.inst .mk{position:absolute;top:2px;width:4px;height:30px;border-radius:2px}
+.inst .es{margin:0 0 10px;font-size:15px;line-height:1.35;font-weight:600;color:#fff;text-align:center;text-wrap:balance}
+.inst .row{position:relative;height:50px}
+.inst .band{position:absolute;top:18px;height:14px;border-radius:7px;background:#5f8fc9;left:4%;width:92%}
+.inst .ax{position:absolute;left:0;right:0;top:24px;height:2px;background:rgba(255,255,255,.25)}
+.inst .mk{position:absolute;top:6px;width:5px;height:38px;margin-left:-2.5px;border-radius:2.5px;background:#fff}
+.inst .pt{position:absolute;top:0;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:#a9d3ff}
+.inst .rb{position:absolute;top:35px;width:13px;height:13px;margin-left:-6.5px;transform:rotate(45deg);background:#F0813A;border-radius:2px}
+.inst .fl{position:absolute;width:2px;margin-left:-1px;height:14px;top:18px;opacity:.9}
 .inst .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:#cfe0f3;margin-top:6px}
 .inst .leg .cp{display:inline-flex;gap:16px;white-space:nowrap}
-.inst .leg i{display:inline-block;width:4px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:6px}
+.inst .leg i{display:inline-block;width:5px;height:15px;border-radius:2.5px;vertical-align:-2px;margin-right:6px}
+.inst .leg i.c{width:12px;height:12px;border-radius:50%;vertical-align:-1px}.inst .leg i.d{width:10px;height:10px;border-radius:2px;transform:rotate(45deg);vertical-align:0;margin-right:8px}.inst .leg i.b{width:20px;height:10px;border-radius:5px;vertical-align:-1px}
 </style>
 <header class="top"><div class="wrap">
 <div class="head">
@@ -63,9 +68,11 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system
 <h1><span>Adaptive Bayesian Estimator&nbsp;(ABE)</span></h1>
 <p class="sub"><span>Machine learning per il forecasting del rischio negli investimenti pubblici e privati</span></p>
 </div>
-<div class="inst" aria-hidden="true">
-<div class="row"><div class="ax"></div><div class="band"></div><div class="mk" style="left:26%;background:#cfd6de"></div><div class="mk" style="left:25%;background:#ffffff"></div><div class="mk" style="left:47%;background:#E76F51"></div></div>
-<div class="leg"><span class="cp"><span><i style="background:#cfd6de"></i>il piano</span><span><i style="background:#fff"></i>la stima di ABE</span></span><span class="cp"><span><i style="background:#8fc1ff"></i>la fascia al 95%</span><span><i style="background:#E76F51"></i>l’esito reale</span></span></div>
+<!-- lavoro vero del test: scuola media Leonardo da Vinci di Fiuggi (cod. 4MPILA-FR-060035-294). Costo previsto 250.000 euro, stima di ABE 245.641, 8 casi su 10 tra 193.570 e 250.000, costo reale 238.903. Posizioni in scala -->
+<div class="inst">
+<p class="es">Un lavoro vero: il costo di una scuola</p>
+<div class="row" aria-hidden="true"><div class="ax"></div><div class="band"></div><div class="fl" style="left:88.89%;background:#a9d3ff"></div><div class="fl" style="left:77.91%;background:#F0813A;height:20px"></div><div class="mk" style="left:96.0%"></div><div class="pt" style="left:88.89%"></div><div class="rb" style="left:77.91%"></div></div>
+<div class="leg"><span class="cp"><span><i style="background:#fff"></i>il piano</span><span><i class="c" style="background:#a9d3ff"></i>la stima di ABE</span></span><span class="cp"><span><i class="b" style="background:#5f8fc9"></i>8 casi su 10</span><span><i class="d" style="background:#F0813A"></i>l’esito reale</span></span></div>
 </div>
 </div></header>
 
