@@ -291,6 +291,13 @@ input#liv{-webkit-appearance:none;appearance:none;display:block;width:100%;heigh
 /* tutti i testi correnti sono giustificati; restano al centro titoli, pulsanti e numeri */
 .rg,.ends,.conc p,.scad .sc-i,.scad .sc-f,.scad .sc-s,.sc-v>span,.sc-l,.entro p,.prog p,.fsc p,.invito p,.aiuto,.avv,.err{text-align:justify;hyphens:manual;-webkit-hyphens:manual}
 .sc-v>span{flex:1 1 100%}
+/* un solo margine per tutti i testi: quello delle schede (bordo 1 + spazio 18) */
+.testa,.foot .rg{padding-inline:19px}.rit{max-width:none}.rit .cs{max-width:560px}
+.avv{margin-inline:-19px;padding-inline:17.5px}
+.tip{padding-inline:0}
+#estratti .box,#lavcom .box{padding-inline:0;border-width:0;background:none}
+.spieg{display:block;position:relative}.spieg .info{position:absolute;right:0;bottom:-5px;width:26px;height:26px;font-size:15px}.spieg .info::after{content:'';position:absolute;inset:-9px} /* area da toccare 44 px */
+.spieg .ends,.spieg .conc p:last-child{--fine:38} /* il pulsante «i» sta in fondo all’ultima riga, che gli lascia il posto */
 .esi b{flex:none}@media(max-width:350px){.esi{font-size:14px}.esi b{font-size:16px;letter-spacing:-.02em}}
 </style>
 <section class="res" aria-live="polite">
@@ -585,15 +592,15 @@ function giustifica(scelti){
     if(LARG.get(p)===A0&&!ripeti)return;LARG.set(p,A0);if(!ripeti)STR.delete(p);const A=A0-(STR.get(p)||0);
     if(ORIG.has(p))p.innerHTML=ORIG.get(p);else{if(p.querySelector('br'))return;ORIG.set(p,p.innerHTML);}
     p.style.cssText='white-space:nowrap;text-align:left;word-spacing:-.035em';
-    const W=parole(p),N=W.length,R=document.createRange();if(N<4){p.style.cssText='';return;}
+    const tok=u=>u.r.map(([n,a,b])=>n.data.slice(a,b)).join(''),W=parole(p),N=W.length,R=document.createRange();if(N<4){p.style.cssText='';return;}
     let car=0;for(const u of W){R.setStart(u.r[0][0],u.r[0][1]);u.l=R.getBoundingClientRect().left;const f=u.r[u.r.length-1];R.setStart(f[0],f[1]);R.setEnd(f[0],f[2]);u.d=R.getBoundingClientRect().right;u.a=car;car+=u.c+(u.sp?1:0);u.b=car;}
     for(const u of W){R.setStart(u.r[0][0],u.r[0][1]);R.setEnd(u.r[0][0],u.r[0][1]+1);u.l=R.getBoundingClientRect().left;}
-    const s0=parseFloat(st.fontSize)*.24;let best=null;
+    const s0=parseFloat(st.fontSize)*.24,F=parseFloat(st.getPropertyValue('--fine'))||0;let best=null; // F: spazio da lasciare libero in fondo all'ultima riga
     for(let k=-6;k<=6;k++){const ls=k*.05,C=Array(N+1).fill(Infinity),D=Array(N+1).fill(0);C[N]=0;
       for(let i=N-1;i>=0;i--){let g=0;
         for(let j=i;j<N;j++){if(j>i&&W[j].sp)g++;
           const w=W[j].d-W[i].l+ls*(W[j].b-W[i].a);if(w>A-1){if(j===i&&C[j+1]<Infinity&&1e6+C[j+1]<C[i]){C[i]=1e6+C[j+1];D[i]=j+1;}break;}
-          let c;if(j===N-1)c=(w<A*.25?3:0)+(j===i&&i?3:0);else{const e=(A-w)/Math.max(g,.4)/s0;c=e*e*e+.05*e+(W[j+1].sp?0:3)+(W[j].c<3&&/\d/.test(W[j+1].n.data[W[j+1].i])?2:0);}
+          let c;if(j===N-1){if(w+F>A-1)break;c=(w<A*.25?3:0)+(j===i&&i?3:0);}else{const e=(A-w)/Math.max(g,.4)/s0;c=e*e*e+.05*e+(W[j+1].sp?0:3)+(W[j].c<3&&/\d/.test(W[j+1].n.data[W[j+1].i])?2:0)+(/\d$/.test(tok(W[j]))?(/^€/.test(tok(W[j+1]))?80:/^(giorn|mes[ei]|ann[oi]|volt|milion|su\b)/.test(tok(W[j+1]))?2.5:0):0);}
           if(c+C[j+1]<C[i]){C[i]=c+C[j+1];D[i]=j+1;}}}
       const t=C[0]+Math.abs(k)*.12;if(!best||t<best.t)best={t,ls,D};}
     if(!isFinite(best.t)){p.style.cssText='';return;}

@@ -188,6 +188,9 @@ a{color:var(--blu)}
 .fine{margin:26px 0 0!important;text-align:center!important}
 .torna{display:inline-grid;place-items:center;min-height:50px;padding:0 26px;border-radius:12px;border:1.5px solid var(--blu);color:var(--blu);font-weight:700;font-size:17px;text-decoration:none}
 .torna:focus-visible{outline:3px solid var(--cta);outline-offset:3px}
+/* un solo margine per tutti i testi: quello dei riquadri */
+.doc .intro{padding-inline:21px}.foot{padding-inline:calc(max(4vw,16px) + 21px)}
+@media(max-width:700px){.doc .intro{padding-inline:15px}.foot{padding-inline:27px}}
 @media(max-width:700px){.doc{padding-inline:12px}.sez{padding:16px 14px}.sez p,.sez li{font-size:15.5px}.doc .intro{font-size:16px}.sez ul,.sez ol{padding-left:18px}.torna{display:grid}.top p{text-wrap:balance}table{font-size:12px}th,td{padding:7px 2px;white-space:normal}.f{white-space:normal;font-size:16px;padding-inline:8px}.tw{margin-inline:-6px}}
 @media(max-width:350px){.top h1{font-size:24px}}
 .nw{white-space:nowrap}
@@ -215,7 +218,7 @@ function giustifica(scelti){
     if(LARG.get(p)===A0&&!ripeti)return;LARG.set(p,A0);if(!ripeti)STR.delete(p);const A=A0-(STR.get(p)||0);
     if(ORIG.has(p))p.innerHTML=ORIG.get(p);else{if(p.querySelector('br'))return;ORIG.set(p,p.innerHTML);}
     p.style.cssText='white-space:nowrap;text-align:left;word-spacing:-.035em';
-    const W=parole(p),N=W.length,R=document.createRange();if(N<4){p.style.cssText='';return;}
+    const tok=u=>u.r.map(([n,a,b])=>n.data.slice(a,b)).join(''),W=parole(p),N=W.length,R=document.createRange();if(N<4){p.style.cssText='';return;}
     let car=0;for(const u of W){R.setStart(u.r[0][0],u.r[0][1]);u.l=R.getBoundingClientRect().left;const f=u.r[u.r.length-1];R.setStart(f[0],f[1]);R.setEnd(f[0],f[2]);u.d=R.getBoundingClientRect().right;u.a=car;car+=u.c+(u.sp?1:0);u.b=car;}
     for(const u of W){R.setStart(u.r[0][0],u.r[0][1]);R.setEnd(u.r[0][0],u.r[0][1]+1);u.l=R.getBoundingClientRect().left;}
     const s0=parseFloat(st.fontSize)*.24;let best=null;
@@ -223,7 +226,7 @@ function giustifica(scelti){
       for(let i=N-1;i>=0;i--){let g=0;
         for(let j=i;j<N;j++){if(j>i&&W[j].sp)g++;
           const w=W[j].d-W[i].l+ls*(W[j].b-W[i].a);if(w>A-1){if(j===i&&C[j+1]<Infinity&&1e6+C[j+1]<C[i]){C[i]=1e6+C[j+1];D[i]=j+1;}break;}
-          let c;if(j===N-1)c=(w<A*.25?3:0)+(j===i&&i?3:0);else{const e=(A-w)/Math.max(g,.4)/s0;c=e*e*e+.05*e+(W[j+1].sp?0:3)+(W[j].c<3&&/\d/.test(W[j+1].n.data[W[j+1].i])?2:0);}
+          let c;if(j===N-1)c=(w<A*.25?3:0)+(j===i&&i?3:0);else{const e=(A-w)/Math.max(g,.4)/s0;c=e*e*e+.05*e+(W[j+1].sp?0:3)+(W[j].c<3&&/\d/.test(W[j+1].n.data[W[j+1].i])?2:0)+(/\d$/.test(tok(W[j]))?(/^€/.test(tok(W[j+1]))?80:/^(giorn|mes[ei]|ann[oi]|volt|milion|su\b)/.test(tok(W[j+1]))?2.5:0):0);}
           if(c+C[j+1]<C[i]){C[i]=c+C[j+1];D[i]=j+1;}}}
       const t=C[0]+Math.abs(k)*.12;if(!best||t<best.t)best={t,ls,D};}
     if(!isFinite(best.t)){p.style.cssText='';return;}
