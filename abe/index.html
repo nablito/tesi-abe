@@ -21,7 +21,7 @@
 .perche{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 .perche summary{cursor:pointer;color:var(--blu);font-weight:700;font-size:15px;list-style-position:inside}
 .perche p{margin:8px 0 0;font-size:15px;line-height:1.45;text-align:justify;hyphens:manual}
-.perche .pq-n{color:var(--soft);font-size:13px;text-align:left}
+.perche .pq-n{color:var(--soft);font-size:13px}
 .pq-bar{position:relative;height:74px;margin:14px 8px 4px}
 .pq-line{position:absolute;left:0;right:0;top:36px;height:2px;background:var(--line)}
 .pq-arr{position:absolute;top:31px;height:12px;background:var(--band);border-radius:6px}
@@ -101,7 +101,7 @@ select:focus,input:focus,button:focus-visible{outline:3px solid var(--cta);outli
 <div class="field"><label class="step" for="costo"><span class="n">2</span>Costo pianificato</label>
 <div class="num"><input id="costo" inputmode="decimal" autocomplete="off" value="100.000"><span>€</span></div></div>
 <div class="field"><label class="step" for="durata"><span class="n">3</span>Durata pianificata</label>
-<div class="num"><input id="durata" aria-describedby="aiuto" inputmode="numeric" autocomplete="off" value="365"><span>giorni</span></div><p class="aiuto" id="aiuto">Dall’avvio alla chiusura del progetto, <span class="nb">non soltanto i lavori</span></p><p class="conv" id="conv" aria-live="polite" hidden></p></div>
+<div class="num"><input id="durata" aria-describedby="aiuto" inputmode="numeric" autocomplete="off" value="365"><span>giorni</span></div><p class="aiuto" id="aiuto">Dall’avvio alla chiusura del progetto, non soltanto i lavori</p><p class="conv" id="conv" aria-live="polite" hidden></p></div>
 <button class="go" id="go" type="submit">Calcola la stima</button>
 <p class="err" id="err" role="alert"></p>
 <div class="veri"><div class="oppure">OPPURE</div><p>Metti ABE alla prova:</p>
@@ -189,7 +189,7 @@ select:focus,input:focus,button:focus-visible{outline:3px solid var(--cta);outli
 .estrai:active{transform:translateY(2px);box-shadow:0 1px 0 #b5531a}
 #estratti+.oppure{margin-top:20px}
 #estratti .box{margin-top:10px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:15px}
-#estratti .box p{margin:0 0 6px;white-space:normal;text-align:left;color:var(--ink);font-weight:400}
+#estratti .box p{margin:0 0 6px;white-space:normal;text-align:justify;color:var(--ink);font-weight:400}
 #estratti .conti{display:grid;grid-template-columns:max-content max-content max-content max-content max-content;column-gap:0;row-gap:4px;align-items:baseline;margin-bottom:8px;color:var(--ink)}
 #estratti .conti > b:first-child,#estratti .conti > b.etq{margin-right:14px}
 #estratti .conti .num{justify-self:end;font-weight:800;font-variant-numeric:tabular-nums}
@@ -287,7 +287,11 @@ input#liv{-webkit-appearance:none;appearance:none;display:block;width:100%;heigh
 @media(max-width:300px){#estratti .conti{font-size:12.5px}#estratti .conti > b:first-child,#estratti .conti > b.etq{margin-right:8px}#estratti .conti .txt.e-v{margin-right:8px}}
 .ancora{display:none;height:52px;border-radius:12px;border:1.5px solid var(--blu);background:transparent;color:var(--blu);font:700 17px/1 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
 @media(max-width:700px){.ancora{display:block}}
-.res .ends,.res .ctx,.res .conc p{text-align:left}.rg{display:block;text-align:justify}
+.rg{display:block}
+/* tutti i testi correnti sono giustificati; restano al centro titoli, pulsanti e numeri */
+.rg,.ends,.conc p,.scad .sc-i,.scad .sc-f,.scad .sc-s,.sc-v>span,.sc-l,.entro p,.prog p,.fsc p,.invito p,.aiuto,.avv,.err{text-align:justify;hyphens:manual;-webkit-hyphens:manual}
+.sc-v>span{flex:1 1 100%}
+.esi b{flex:none}@media(max-width:350px){.esi{font-size:14px}.esi b{font-size:16px;letter-spacing:-.02em}}
 </style>
 <section class="res" aria-live="polite">
 <div class="testa" id="testa"><h2 class="titlav" id="titlav" hidden></h2><p class="ctx" id="ctx"></p><div class="sch" id="sch" hidden></div></div>
@@ -519,10 +523,10 @@ function livello(g,reale){const cl=$("classe").value,D=DUR[cl],el=$("liv");
   const via=()=>{const l=+el.value,k=kd(cl,l),d=k===1?Math.round(g):scadenza(g,k),dd=x=>fmt(x)+(x===1?" giorno":" giorni"),ma=l%10?`${l} volte su 100`:`${l/10} volte su 10`,p=(d-g)/g*100;
     $("sc-g").textContent=dd(d);$("sc-m").textContent=[mesi(d),k===1?"la durata del piano":"+"+fmt((k-1)*100)+"% sul piano"+(Math.abs(p-(k-1)*100)>5?", arrotondato al giorno":"")].filter(Boolean).join(", ");
     document.querySelectorAll("#c-durata .punti i").forEach((x,i)=>x.className=i<l?"si":"");
-    $("sc-f").innerHTML=`Così, in media, ${reale!=null?"si finisce":"finisci"} in tempo <b class="nb">${ma}</b>.`;
+    $("sc-f").innerHTML=`Così, in media, ${reale!=null?"si finisce":"finisci"} in tempo <b>${ma.replace(" su "," su\u00a0")}</b>.`;regola.nuovo($("sc-f"));
     $("sc-si").textContent=l;$("sc-no").textContent=100-l;
-    const w=reale==null&&!$("verd").hidden?simili(cl,g):null;$("sc-v").hidden=!w;if(w)$("sc-v").innerHTML=`<span>Con una durata simile alla tua: <b>${inTempo(w,k)}</b> in tempo</span>`;
-    $("sc-s").innerHTML=reale!=null?`Questo lavoro è durato ${dd(reale)}: ${reale<=d?"sarebbe stato <b>in tempo</b>":"sarebbe stato <b>in ritardo</b>"+(k===1?"":" anche così")}.`:"";
+    const w=reale==null&&!$("verd").hidden?simili(cl,g):null;$("sc-v").hidden=!w;if(w)$("sc-v").innerHTML=`<span>Con una durata simile alla tua: <b>${inTempo(w,k)}</b> in tempo</span>`,regola.nuovo($("sc-v").firstElementChild);
+    $("sc-s").innerHTML=reale!=null?`Questo lavoro è durato ${dd(reale)}: ${reale<=d?"sarebbe stato <b>in tempo</b>":"sarebbe stato <b>in ritardo</b>"+(k===1?"":" anche così")}.`:"";regola.nuovo($("sc-s"));
     el.style.setProperty("--p",(l-D.piano)/(95-D.piano)*100+"%");el.setAttribute("aria-valuetext",`${ma}: ${dd(d)}`);};
   el.addEventListener("input",via);via();}
 function scheda(el,titolo,piano,r,u,reale,metrica,ex){
@@ -565,10 +569,10 @@ function avviso(cl,c,g,vero){const T=TIPICI[cl],f=(x,[a,b])=>x<a||x>b,A=[];
 /* Testo giustificato senza parole spezzate e senza buchi: gli a capo si scelgono sull'intero capoverso
    (la combinazione con gli spazi più regolari), poi il browser giustifica ogni riga. Se lo script non parte resta il giustificato normale. */
 function giustifica(scelti){
-  const ORIG=new WeakMap(),LARG=new WeakMap(),STR=new WeakMap();
+  const ORIG=new WeakMap(),STR=new WeakMap();let LARG=new WeakMap();
   function parole(p){ // pezzi tra due punti in cui si può andare a capo: dopo uno spazio, oppure dopo _ e / nei nomi di file
     const w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),out=[];let n,nuovo=true,sp=false;
-    while(n=w.nextNode()){const t=n.data;let i=0;
+    while(n=w.nextNode()){const f=n.parentElement.closest('.nb'),t=f&&f!==p&&p.contains(f)?n.data.replace(/[ \n\t]/g,'\u00a0'):n.data;let i=0; // dentro .nb non si va a capo
       while(i<t.length){
         if(/[ \n\t]/.test(t[i])){nuovo=true;sp=true;i++;continue;}
         let j=i;while(j<t.length&&!/[ \n\t]/.test(t[j])){j++;if(/[_\/]/.test(t[j-1])&&j-i>3&&t.length-j>3)break;}
@@ -585,17 +589,17 @@ function giustifica(scelti){
     let car=0;for(const u of W){R.setStart(u.r[0][0],u.r[0][1]);u.l=R.getBoundingClientRect().left;const f=u.r[u.r.length-1];R.setStart(f[0],f[1]);R.setEnd(f[0],f[2]);u.d=R.getBoundingClientRect().right;u.a=car;car+=u.c+(u.sp?1:0);u.b=car;}
     for(const u of W){R.setStart(u.r[0][0],u.r[0][1]);R.setEnd(u.r[0][0],u.r[0][1]+1);u.l=R.getBoundingClientRect().left;}
     const s0=parseFloat(st.fontSize)*.24;let best=null;
-    for(let k=-3;k<=3;k++){const ls=k*.05,C=Array(N+1).fill(Infinity),D=Array(N+1).fill(0);C[N]=0;
+    for(let k=-6;k<=6;k++){const ls=k*.05,C=Array(N+1).fill(Infinity),D=Array(N+1).fill(0);C[N]=0;
       for(let i=N-1;i>=0;i--){let g=0;
         for(let j=i;j<N;j++){if(j>i&&W[j].sp)g++;
           const w=W[j].d-W[i].l+ls*(W[j].b-W[i].a);if(w>A-1){if(j===i&&C[j+1]<Infinity&&1e6+C[j+1]<C[i]){C[i]=1e6+C[j+1];D[i]=j+1;}break;}
-          let c;if(j===N-1)c=w<A*.18?2:0;else{const e=(A-w)/Math.max(g,.4)/s0;c=e*e*e+.05*e+(W[j+1].sp?0:3);}
+          let c;if(j===N-1)c=(w<A*.25?3:0)+(j===i&&i?3:0);else{const e=(A-w)/Math.max(g,.4)/s0;c=e*e*e+.05*e+(W[j+1].sp?0:3)+(W[j].c<3&&/\d/.test(W[j+1].n.data[W[j+1].i])?2:0);}
           if(c+C[j+1]<C[i]){C[i]=c+C[j+1];D[i]=j+1;}}}
       const t=C[0]+Math.abs(k)*.12;if(!best||t<best.t)best={t,ls,D};}
     if(!isFinite(best.t)){p.style.cssText='';return;}
     const capi=[],FS=parseFloat(st.fontSize),largo=(i,j)=>W[j].d-W[i].l+best.ls*(W[j].b-W[i].a);for(let i=best.D[0];i<N;i=best.D[i])capi.push(i);
     const riempi=x=>{const f=document.createElement('span');f.setAttribute('aria-hidden','true');f.style.cssText=`display:inline-block;width:${Math.max(0,Math.floor(x))}px`;return f;};
-    const larghi=new Map();for(let i=0;i<N;i=best.D[i]){const j=best.D[i];if(j<N){let g=0;for(let q=i+1;q<j;q++)if(W[q].sp)g++;const e=A-largo(i,j-1);if(e/Math.max(g,.5)>.8*FS)larghi.set(j,e);}} // riga con pochi spazi (nomi di file): meglio a bandiera che con un buco
+    const larghi=new Map();for(let i=0;i<N;i=best.D[i]){const j=best.D[i];if(j<N){let g=0;for(let q=i+1;q<j;q++)if(W[q].sp)g++;const e=A-largo(i,j-1);if(e/Math.max(g,.5)>1.1*FS)larghi.set(j,e);}} // riga con pochi spazi (nomi di file): meglio a bandiera che con un buco
     const ini=capi.length?capi[capi.length-1]:0,resto=A-(W[N-1].d-W[ini].l+best.ls*(W[N-1].b-W[ini].a));
     for(const i of capi.reverse()){const u=W[i],t=u.i?u.n.splitText(u.i):u.n;if(larghi.has(i)){t.parentNode.insertBefore(riempi(larghi.get(i)-2),t);}t.parentNode.insertBefore(document.createElement('br'),t);}
     if(resto>s0+2)p.append(' ',riempi(resto-s0-1));
@@ -604,10 +608,11 @@ function giustifica(scelti){
     if(righe>capi.length+1&&str<8){STR.set(p,str+1.5);sistema(p,true);}}
   const o=new ResizeObserver(v=>{requestAnimationFrame(()=>{for(const e of v)sistema(e.target);});});
   const via=()=>{for(const p of document.querySelectorAll(scelti))if(getComputedStyle(p).textAlign==='justify')o.observe(p);};
-  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(via);
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{LARG=new WeakMap();via();}); // con i caratteri caricati si misura di nuovo
+  via.nuovo=p=>{ORIG.delete(p);LARG.delete(p);STR.delete(p);p.style.cssText='';if(getComputedStyle(p).textAlign==='justify')sistema(p);o.observe(p);}; // il testo di p è cambiato
   return via;
 }
-const regola=giustifica('.vd p,.rit p,.veri small,#estratti .tot,.tip p,.perche p,.say,.foot .rg');
+const regola=giustifica('.vd p,.rit p,.veri small,#estratti .tot,.tip p,.perche p,.say,.rg,.ends,.conc p,.scad .sc-i,.scad .sc-f,.scad .sc-s,.sc-v>span,.sc-l,.entro p,.prog p,.fsc p,#estratti .box p,.invito p,.aiuto,.sugg .vuoto,.lc-nota,.avv');
 const gma=n=>{const d=new Date(n*864e5),z=x=>String(x).padStart(2,"0");return z(d.getUTCDate())+"/"+z(d.getUTCMonth()+1)+"/"+d.getUTCFullYear();};
 function schedaOC(tl,p){ // lavori veri: le tre date usate da ABE e come ritrovare i numeri sulla scheda, che mostra le date dei soli lavori e il finanziamento al netto delle economie
   const b=$("sch");b.hidden=!tl;if(!tl){b.innerHTML="";return;}
@@ -648,8 +653,8 @@ function calcola(){
   const rc=stima(c,classe,"costo"),rd=stima(g,classe,"durata"),p=exAttivo;
   const tl=p&&p[6]>=0?TIT[p[6]]:null,th=$("titlav");
   if(tl){const t=tl[0],corto=t.length>200?t.slice(0,t.lastIndexOf(" ",195))+"…":t;th.textContent=corto;th.title=t;th.hidden=false;}else{th.textContent="";th.hidden=true;}
-  $("ctx").innerHTML=p?`Lavoro pubblico concluso ${p[0]?(p[0].includes("ambito nazionale")?`in <b class="dove">${p[1]}</b>, di ambito nazionale`:`${/^[AaÀà]/.test(p[0])?"ad":"a"} <b class="dove">${p[0]} (${p[1]})</b>`):p[1]==="Ambito Nazionale"?`di <b class="dove">ambito nazionale</b>`:`${p[1]==="Marche"?"nelle":"in"} <b class="dove">${p[1]}</b> (comune non indicato)`}, confrontato con lo storico dei <b>lavori pubblici</b>.${avviso(classe,c,g,true)}`
-    :`Piano confrontato con lo storico di <b>${fmt(STORICO[classe])} ${NOMI[classe]}</b> di OpenCoesione.${avviso(classe,c,g)}`;
+  $("ctx").innerHTML=p?`<span class="rg">Lavoro pubblico concluso ${p[0]?(p[0].includes("ambito nazionale")?`in <b class="dove">${p[1]}</b>, di ambito nazionale`:`${/^[AaÀà]/.test(p[0])?"ad":"a"} <b class="dove">${p[0]} (${p[1]})</b>`):p[1]==="Ambito Nazionale"?`di <b class="dove">ambito nazionale</b>`:`${p[1]==="Marche"?"nelle":"in"} <b class="dove">${p[1]}</b> (comune non indicato)`}, confrontato con lo storico dei <b>lavori pubblici</b>.</span>${avviso(classe,c,g,true)}`
+    :`<span class="rg">Piano confrontato con lo storico di <b>${fmt(STORICO[classe])} ${NOMI[classe]}</b> di OpenCoesione.</span>${avviso(classe,c,g)}`;
   schedaOC(tl,p);ULT=[classe,c,g,p];verdetto(...ULT);
   scheda($("c-costo"),"Costo a completamento",c,rc,"€",p?p[3]:null,"costo",p);
   scheda($("c-durata"),"Durata a completamento",g,rd,"g",p?p[5]:null,"durata",p);

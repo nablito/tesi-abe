@@ -141,7 +141,7 @@ a{color:var(--blu)}
 /* Testo giustificato senza parole spezzate e senza buchi: gli a capo si scelgono sull'intero capoverso
    (la combinazione con gli spazi più regolari), poi il browser giustifica ogni riga. Se lo script non parte resta il giustificato normale. */
 function giustifica(scelti){
-  const ORIG=new WeakMap(),LARG=new WeakMap(),STR=new WeakMap();
+  const ORIG=new WeakMap(),STR=new WeakMap();let LARG=new WeakMap();
   function parole(p){ // pezzi tra due punti in cui si può andare a capo: dopo uno spazio, oppure dopo _ e / nei nomi di file
     const w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),out=[];let n,nuovo=true,sp=false;
     while(n=w.nextNode()){const t=n.data;let i=0;
@@ -161,17 +161,17 @@ function giustifica(scelti){
     let car=0;for(const u of W){R.setStart(u.r[0][0],u.r[0][1]);u.l=R.getBoundingClientRect().left;const f=u.r[u.r.length-1];R.setStart(f[0],f[1]);R.setEnd(f[0],f[2]);u.d=R.getBoundingClientRect().right;u.a=car;car+=u.c+(u.sp?1:0);u.b=car;}
     for(const u of W){R.setStart(u.r[0][0],u.r[0][1]);R.setEnd(u.r[0][0],u.r[0][1]+1);u.l=R.getBoundingClientRect().left;}
     const s0=parseFloat(st.fontSize)*.24;let best=null;
-    for(let k=-3;k<=3;k++){const ls=k*.05,C=Array(N+1).fill(Infinity),D=Array(N+1).fill(0);C[N]=0;
+    for(let k=-6;k<=6;k++){const ls=k*.05,C=Array(N+1).fill(Infinity),D=Array(N+1).fill(0);C[N]=0;
       for(let i=N-1;i>=0;i--){let g=0;
         for(let j=i;j<N;j++){if(j>i&&W[j].sp)g++;
           const w=W[j].d-W[i].l+ls*(W[j].b-W[i].a);if(w>A-1){if(j===i&&C[j+1]<Infinity&&1e6+C[j+1]<C[i]){C[i]=1e6+C[j+1];D[i]=j+1;}break;}
-          let c;if(j===N-1)c=w<A*.18?2:0;else{const e=(A-w)/Math.max(g,.4)/s0;c=e*e*e+.05*e+(W[j+1].sp?0:3);}
+          let c;if(j===N-1)c=(w<A*.25?3:0)+(j===i&&i?3:0);else{const e=(A-w)/Math.max(g,.4)/s0;c=e*e*e+.05*e+(W[j+1].sp?0:3)+(W[j].c<3&&/\d/.test(W[j+1].n.data[W[j+1].i])?2:0);}
           if(c+C[j+1]<C[i]){C[i]=c+C[j+1];D[i]=j+1;}}}
       const t=C[0]+Math.abs(k)*.12;if(!best||t<best.t)best={t,ls,D};}
     if(!isFinite(best.t)){p.style.cssText='';return;}
     const capi=[],FS=parseFloat(st.fontSize),largo=(i,j)=>W[j].d-W[i].l+best.ls*(W[j].b-W[i].a);for(let i=best.D[0];i<N;i=best.D[i])capi.push(i);
     const riempi=x=>{const f=document.createElement('span');f.setAttribute('aria-hidden','true');f.style.cssText=`display:inline-block;width:${Math.max(0,Math.floor(x))}px`;return f;};
-    const larghi=new Map();for(let i=0;i<N;i=best.D[i]){const j=best.D[i];if(j<N){let g=0;for(let q=i+1;q<j;q++)if(W[q].sp)g++;const e=A-largo(i,j-1);if(e/Math.max(g,.5)>.8*FS)larghi.set(j,e);}} // riga con pochi spazi (nomi di file): meglio a bandiera che con un buco
+    const larghi=new Map();for(let i=0;i<N;i=best.D[i]){const j=best.D[i];if(j<N){let g=0;for(let q=i+1;q<j;q++)if(W[q].sp)g++;const e=A-largo(i,j-1);if(e/Math.max(g,.5)>1.1*FS)larghi.set(j,e);}} // riga con pochi spazi (nomi di file): meglio a bandiera che con un buco
     const ini=capi.length?capi[capi.length-1]:0,resto=A-(W[N-1].d-W[ini].l+best.ls*(W[N-1].b-W[ini].a));
     for(const i of capi.reverse()){const u=W[i],t=u.i?u.n.splitText(u.i):u.n;if(larghi.has(i)){t.parentNode.insertBefore(riempi(larghi.get(i)-2),t);}t.parentNode.insertBefore(document.createElement('br'),t);}
     if(resto>s0+2)p.append(' ',riempi(resto-s0-1));
@@ -180,7 +180,7 @@ function giustifica(scelti){
     if(righe>capi.length+1&&str<8){STR.set(p,str+1.5);sistema(p,true);}}
   const o=new ResizeObserver(v=>{requestAnimationFrame(()=>{for(const e of v)sistema(e.target);});});
   const via=()=>{for(const p of document.querySelectorAll(scelti))if(getComputedStyle(p).textAlign==='justify')o.observe(p);};
-  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(via);
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{LARG=new WeakMap();via();}); // con i caratteri caricati si misura di nuovo
   return via;
 }
 giustifica('.doc p,.doc li,.foot .rg');
