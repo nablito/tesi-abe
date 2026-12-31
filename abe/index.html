@@ -396,7 +396,7 @@ let conDito=false;const quieto=on=>document.documentElement.classList.toggle("qu
 addEventListener("pointerdown",e=>{conDito=true;if(e.target===document.activeElement)quieto(false);},true); // se si tocca un altro campo il bordo si accende solo quando quel campo è attivo (focusin): così non lampeggia su quello di prima
 addEventListener("focusin",()=>quieto(false));
 addEventListener("keydown",()=>{conDito=false;quieto(false);},true);
-for(const m of document.querySelectorAll("select"))m.addEventListener("change",()=>{if(conDito)quieto(true);});
+for(const m of document.querySelectorAll("select"))m.addEventListener("change",()=>{if(conDito){quieto(true);m.blur();}}); // con il dito il menu, dopo la scelta, non resta attivo: il suo bordo non può riaccendersi
 addEventListener("focus",()=>{const a=document.activeElement;if(conDito&&a&&a.tagName==="SELECT")quieto(true);});
 if(window.visualViewport){let h=visualViewport.height;visualViewport.addEventListener("resize",()=>{const n=visualViewport.height,a=document.activeElement;if(n>h+120&&a&&a.tagName==="INPUT")quieto(true);h=n;});}
 const unaColonna=()=>getComputedStyle(document.querySelector(".main")).gridTemplateColumns.split(" ").length<2;
