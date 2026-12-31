@@ -56,7 +56,8 @@ g <- ggplot(curve, aes(x = soglia, y = quota, colour = metodo)) +
   coord_cartesian(xlim = c(0.1, 100), ylim = c(0, 1), expand = FALSE) +
   labs(x = "Soglia di errore (scala logaritmica)", y = "Progetti con errore entro la soglia") +
   tema_tesi(base_size = 10) +
-  theme(legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(0.15, "cm"))
+  theme(legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(0.15, "cm"),
+        plot.margin = margin(8, 12, 3, 8))
 
 # Testo ingrandito come in tesi: eseguire con Sys.setenv(FIG_K = "1.1")
 salva_figura(g, "fig_3_2_errore_entro_soglia.png", altezza_cm = 7.2, larghezza_cm = 13.819)

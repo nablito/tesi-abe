@@ -43,11 +43,12 @@ g <- ggplot(ci, aes(x = copertura_pct, y = riga)) +
   scale_x_continuous(limits = c(48, 100), breaks = seq(50, 100, 10),
                      labels = function(b) paste0(b, "%")) +
   scale_y_discrete(expand = expansion(add = c(0.6, 1))) +
-  labs(x = "Progetti del test con il valore effettivo\ndentro l'intervallo", y = NULL) +
+  labs(x = "Progetti del test con il valore effettivo\ndentro l’intervallo", y = NULL) +
   guides(colour = guide_legend(nrow = 2), shape = guide_legend(nrow = 2)) +
   tema_tesi(base_size = 10) +
   theme(panel.grid.major.y = element_blank(), legend.margin = margin(0, 0, 0, 0),
-        legend.box.spacing = unit(0.15, "cm"))
+        legend.box.spacing = unit(0.15, "cm"),
+        legend.key.height = unit(12, "pt"), plot.margin = margin(8, 12, 4, 8))
 
 # Testo ingrandito come in tesi: eseguire con Sys.setenv(FIG_K = "1.1")
 salva_figura(g, "fig_3_11_copertura_intervalli.png", altezza_cm = 7.2, larghezza_cm = 13.700)

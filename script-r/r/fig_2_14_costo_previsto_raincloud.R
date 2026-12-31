@@ -85,7 +85,7 @@ g <- ggplot() +
   tema_tesi(base_size = 10) +
   theme(panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(colour = "#E6E8EC"),
         axis.text.y = element_text(lineheight = 0.9, colour = nero),
-        plot.caption = element_text(size = 8, colour = nero, hjust = 0, lineheight = 1, margin = margin(t = 4)),
-        plot.caption.position = "plot", plot.margin = margin(8, 24, 6, 8))
+        plot.caption = element_text(size = 8, colour = nero, hjust = 0, lineheight = 1, margin = margin(t = 8)),
+        plot.caption.position = "plot", plot.margin = margin(8, 24, 3, 8))
 
 salva_figura(g, "fig_2_14_costo_previsto_raincloud.png", altezza_cm = 9.305, larghezza_cm = 14.134)

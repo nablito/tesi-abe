@@ -50,7 +50,7 @@ sc <- data.frame(
   n   = -diff(imb$n_righe),
   testo = c("Date o costi non validi", "Fine prima dell’inizio", "Altre nature del progetto"))
 sc$p    <- sc$n / tot * 100
-sc$riga1 <- paste0("− ", num(sc$n), " (−", pct1(sc$p), "%)")
+sc$riga1 <- paste0("−", num(sc$n), " (−", pct1(sc$p), "%)")
 xp <- 0.83                                        # centro dei riquadri degli scarti
 sc$yp <- (sc$y0 + sc$y1) / 2
 riq_sc <- do.call(rbind, lapply(seq_len(nrow(sc)), function(i)

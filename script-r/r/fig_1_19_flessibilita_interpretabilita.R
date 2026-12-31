@@ -15,9 +15,9 @@
 source("00_tema_tesi.R")
 
 metodi <- data.frame(
-  nome = c("Selezione delle variabili,\nLASSO", "Minimi quadrati",
+  nome = c("Selezione delle variabili, LASSO", "Minimi quadrati",
            "Modelli additivi generalizzati,\nalberi", "Bagging, boosting",
-           "Macchine a vettori\ndi supporto", "Deep learning", "ABE"),
+           "Macchine a vettori di supporto", "Deep learning", "ABE"),
   x = c(0.08, 0.30, 0.55, 0.76, 0.62, 0.90, 0.18),
   y = c(0.93, 0.74, 0.57, 0.36, 0.21, 0.07, 0.80),
   tipo = c(rep("letteratura", 6), "abe")

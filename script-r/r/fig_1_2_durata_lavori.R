@@ -27,7 +27,7 @@ g <- ggplot(durata, aes(classe, giorni, fill = giorni)) +
                       guide = "none") +
   scale_y_continuous(labels = num_it, limits = c(0, 1350),
                      expand = expansion(mult = c(0, 0.02))) +
-  labs(x = "Classe di importo dell'opera", y = "Durata media (giorni)") +
+  labs(x = "Classe di importo dell’opera", y = "Durata media (giorni)") +
   tema_tesi() +
   theme(panel.grid.major.x = element_blank())
 

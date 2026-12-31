@@ -54,7 +54,7 @@ g_a <- ggplot(dens, aes(x, d)) +
            label = paste0("oltre 10 giorni\nnel ", round(p_oltre * 100), "% dei casi")) +
   scale_x_continuous(breaks = c(5, 10, 15, 20)) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.32))) +
-  labs(x = "Durata dell'attività A (giorni)", y = "Densità di probabilità", tag = "(a)") +
+  labs(x = "Durata dell’attività A (giorni)", y = "Densità di probabilità", tag = "(a)") +
   tema_tesi() +
   theme(axis.text.y = element_blank(), panel.grid.major.y = element_blank(),
         plot.tag = element_text(family = font_tesi, size = 11),
@@ -93,7 +93,7 @@ punti$vj <- c(-0.5, 1.4)
 g_b <- ggplot(cdf, aes(x, p, colour = serie)) +
   annotate("segment", x = scadenza, xend = scadenza, y = 0, yend = 0.9,
            colour = "#777777", linetype = "dashed", linewidth = 0.5) +
-  annotate("text", x = scadenza - 0.5, y = 0.55, hjust = 1, lineheight = 0.9,
+  annotate("text", x = scadenza - 0.5, y = 0.625, hjust = 1, lineheight = 0.9,
            family = font_tesi, size = 3.2, colour = "#000000", label = "piano\n26 giorni") +
   geom_line(linewidth = 1.1) +
   geom_point(data = punti, size = 2.4) +

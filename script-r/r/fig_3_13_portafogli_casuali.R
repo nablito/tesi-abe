@@ -41,7 +41,7 @@ g <- ggplot(dati, aes(x = errore, fill = metodo)) +
             hjust = 1, vjust = 1.3, size = 2.8, family = font_tesi, colour = "#000000",
             lineheight = 0.95) +
   scale_fill_manual(values = colori, guide = "none") +
-  scale_x_continuous(breaks = seq(-10, 50, 10), labels = function(b) paste0(b, "%")) +
+  scale_x_continuous(breaks = seq(-10, 50, 10), labels = function(b) sub("-", "−", paste0(b, "%"))) +
   scale_y_continuous(labels = num_it, expand = expansion(mult = c(0, 0.08))) +
   facet_wrap(~ metodo, ncol = 1) +
   labs(x = "Errore sul totale, in percentuale del pagato (fascia grigia: entro ±5%)",

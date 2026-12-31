@@ -42,7 +42,7 @@ g <- ggplot(quadratini, aes(colonna, riga, fill = esito)) +
   ) +
   coord_equal() +
   tema_tesi() +
-  theme(axis.text = element_blank(), axis.title = element_blank(),
+  theme(axis.text = element_blank(), axis.title.x = element_blank(), axis.title.y = element_blank(),
         panel.grid.major = element_blank(),
         legend.position = "right",
         legend.key.size = unit(0.45, "cm"),

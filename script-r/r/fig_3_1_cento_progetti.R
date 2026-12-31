@@ -76,7 +76,7 @@ g <- ggplot(d, aes(x = x, y = y)) +
   coord_cartesian(clip = "off") +
   guides(colour = guide_legend(override.aes = list(size = 3))) +
   labs(x = NULL, y = NULL,
-       caption = "Ogni pallino è l’1% dei progetti; cerchiato il cinquantesimo, cioè la mediana.") +
+       caption = "Ogni pallino è l’1% dei progetti. È cerchiato il cinquantesimo, cioè la mediana.") +
   tema_tesi(base_size = 10) +
   theme(axis.text = element_blank(), axis.ticks = element_blank(), axis.line = element_blank(),
         panel.grid.major = element_blank(), panel.grid.minor = element_blank(), panel.spacing.x = unit(0.5, "cm"), panel.spacing.y = unit(0.3, "cm"),
@@ -85,4 +85,4 @@ g <- ggplot(d, aes(x = x, y = y)) +
         legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(0.15, "cm"))
 
 # Testo ingrandito come in tesi: eseguire con Sys.setenv(FIG_K = "1.1")
-salva_figura(g, "fig_3_1_cento_progetti.png", altezza_cm = 10.5, larghezza_cm = 14.404)
+salva_figura(g, "fig_3_1_cento_progetti.png", altezza_cm = 10.5, larghezza_cm = 14.4083)

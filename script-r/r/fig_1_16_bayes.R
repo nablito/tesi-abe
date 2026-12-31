@@ -55,7 +55,7 @@ g <- ggplot(curve, aes(x, d, colour = serie, fill = serie)) +
                           "% verso μ₀")) +
   scale_colour_manual(values = colori) +
   scale_fill_manual(values = colori, guide = "none") +
-  scale_x_continuous(labels = num2, breaks = seq(-0.2, 0.6, 0.2)) +
+  scale_x_continuous(labels = function(v) sub("-", "−", num2(v)), breaks = seq(-0.2, 0.6, 0.2)) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
   labs(x = "Scostamento (logaritmo del rapporto tra valore effettivo e pianificato)",
        y = "Densità di probabilità") +
@@ -64,4 +64,4 @@ g <- ggplot(curve, aes(x, d, colour = serie, fill = serie)) +
         legend.margin = margin(0, 0, 0, 0),
         panel.grid.major.y = element_blank())
 
-salva_figura(g, "fig_1_16_bayes.png", altezza_cm = 6, larghezza_cm = 14.343)
+salva_figura(g, "fig_1_16_bayes.png", altezza_cm = 6, larghezza_cm = 14.305)

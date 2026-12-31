@@ -42,4 +42,4 @@ g <- ggplot(punti_noti, aes(progetti, sforamento)) +
        y = "Quota cumulata dello sforamento") +
   tema_tesi()
 
-salva_figura(g, "fig_1_3_concentrazione.png", altezza_cm = 8.2, larghezza_cm = 13.700)
+salva_figura(g, "fig_1_3_concentrazione.png", altezza_cm = 8.2, larghezza_cm = 13.696)

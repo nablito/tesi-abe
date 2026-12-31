@@ -34,6 +34,8 @@ tema_tesi <- function(base_size = 11) {
       panel.grid.minor = element_blank(),
       panel.grid.major = element_line(colour = "#E6E8EC", linewidth = 0.4),
       axis.title       = element_text(colour = "#000000"),
+      axis.title.x     = element_text(margin = margin(t = 7)),   # aria tra i valori dell'asse e il suo nome
+      axis.title.y     = element_text(margin = margin(r = 7)),   # la stessa aria sull'asse verticale
       axis.text        = element_text(colour = "#000000"),
       legend.position  = "bottom",
       legend.title     = element_blank(),

@@ -29,7 +29,7 @@ g <- ggplot() +
   geom_text(data = evm, aes(mape, fase, label = pct2(mape)),
             nudge_y = 0.22, family = font_tesi, size = 3.6, colour = "#000000") +
   geom_text(data = xgb, aes((minimo + massimo) / 2, fase,
-                            label = paste0(format(minimo, nsmall = 2, decimal.mark = ","), "–", pct2(massimo))),
+                            label = paste0(format(minimo, nsmall = 2, decimal.mark = ","), "-", pct2(massimo))),
             nudge_y = 0.22, family = font_tesi, size = 3.6, colour = "#000000") +
   # etichette dirette al posto della legenda (solo sulla prima riga)
   annotate("text", x = 17.43, y = 2 - 0.25, label = "EAC basato sul CPI",

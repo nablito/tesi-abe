@@ -55,7 +55,7 @@ g <- ggplot(copertura, aes(y = fase)) +
                           col_scelto, "#000000"),
           face   = ifelse(levels(copertura$fase) == "Progetto intero (livello di analisi scelto)",
                           "bold", "plain")),
-        axis.title.x = element_text(size = 10, hjust = 1, margin = margin(t = 4)),
+        axis.title.x = element_text(size = 10, hjust = 1, margin = margin(t = 7)),
         plot.margin = margin(6, 16, 4, 4))
 
 # In tesi la figura è stampata a 13,75 cm con il testo ingrandito del 10%

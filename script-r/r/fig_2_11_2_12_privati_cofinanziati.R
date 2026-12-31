@@ -79,7 +79,7 @@ ga <- ggplot(a) +
         plot.title.position = "plot",
         legend.text = element_text(size = 9.5, colour = nero),
         legend.position = "bottom", legend.margin = margin(0, 0, 0, 0),
-        legend.box.spacing = unit(2, "pt"), axis.title.x = element_text(margin = margin(t = 2)))
+        legend.box.spacing = unit(6, "pt"), plot.margin = margin(8, 12, 4, 8))
 
 # ---------------------------------------------------------------- (b) distribuzione di theta
 b <- read.csv("fig_2_11b_theta_ecdf.csv", encoding = "UTF-8")
@@ -112,7 +112,7 @@ gb <- ggplot() +
         legend.text = element_text(size = 9.5, colour = nero),
         legend.key.spacing.y = unit(1, "pt"), legend.key.spacing.x = unit(10, "pt"),
         legend.key.height = unit(9, "pt"), legend.margin = margin(0, 0, 0, 0),
-        legend.box.spacing = unit(2, "pt"), axis.title.x = element_text(margin = margin(t = 2)))
+        legend.box.spacing = unit(6, "pt"), plot.margin = margin(8, 12, 4, 8))
 
 salva_figura(ga, "fig_2_11_composizione_beneficiari.png", altezza_cm = 5.0, larghezza_cm = 14.003)
 salva_figura(gb, "fig_2_12_theta_quota_privata.png", altezza_cm = 5.4, larghezza_cm = 14.097)
