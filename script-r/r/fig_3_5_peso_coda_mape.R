@@ -2,8 +2,9 @@
 # Codifica del file: UTF-8
 # Autore: Fabio Frasci
 # fig_3_5_peso_coda_mape.R
-# Figura 3.5 – Il costo sul test: quota di progetti con costo effettivo quasi
-# nullo e quota della somma degli errori che producono.
+# Figura 3.5 – Il costo sul test: (a) la quota di progetti con costo effettivo
+# quasi nullo e degli errori che producono; (b) il MAPE della stima naive con e
+# senza questi progetti.
 # Dati: peso_code_sul_mape.csv, prodotto dallo script conteggi_par_3_3.py
 # (codice disponibile su richiesta), che usa le funzioni di Nablito ABE
 # v1.0-tesi senza modificarle e riproduce le metriche ufficiali del test.

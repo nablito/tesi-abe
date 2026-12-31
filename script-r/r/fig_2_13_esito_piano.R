@@ -45,13 +45,13 @@ g <- ggplot(lungo) +
   geom_rect(aes(xmin = xmin, xmax = xmax, ymin = y - hb, ymax = y + hb, fill = esito)) +
   geom_text(data = grandi, aes(x = xc, y = y, label = fmt(pct),
                                colour = esito == "Uguale al piano"),
-            family = font_tesi, size = 3.4, show.legend = FALSE) +
+            family = font_tesi, size = 3.1, show.legend = FALSE) +
   scale_colour_manual(values = c(`TRUE` = nero, `FALSE` = "white"), guide = "none") +
   geom_segment(data = piccole, aes(x = 9, y = y + hb + 0.14, xend = xmax + 0.6, yend = y + 0.05),
                linewidth = 0.35, colour = nero,
                arrow = arrow(length = unit(4, "pt"), type = "closed")) +
   geom_text(data = piccole, aes(x = 9.8, y = y + hb + 0.15, label = fmt(pct)),
-            hjust = 0, family = font_tesi, size = 3.2, colour = nero) +
+            hjust = 0, family = font_tesi, size = 3.1, colour = nero) +
   facet_wrap(~ grandezza) +
   scale_fill_manual(values = c("Sopra il piano" = pal_tesi[["corallo"]],
                                "Uguale al piano" = pal_tesi[["grigio"]],

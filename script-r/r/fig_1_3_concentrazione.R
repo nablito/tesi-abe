@@ -13,14 +13,14 @@
 source("00_tema_tesi.R")
 
 punti_noti <- data.frame(
-  progetti    = c(0, 17, 100),   # % cumulata dei progetti (dal più costoso)
+  progetti    = c(0, 17, 100),   # % cumulata dei progetti (dal maggiore sforamento)
   sforamento  = c(0, 90, 100)    # % cumulata dello sforamento
 )
 
 g <- ggplot(punti_noti, aes(progetti, sforamento)) +
   # riferimento: sforamento distribuito in modo uniforme tra i progetti
-  geom_abline(slope = 1, intercept = 0, linetype = "dashed",
-              colour = pal_tesi[["grigio"]], linewidth = 0.8) +
+  annotate("segment", x = 0, y = 0, xend = 100, yend = 100, linetype = "dashed",
+           colour = pal_tesi[["grigio"]], linewidth = 0.8) +
   geom_area(fill = pal_tesi[["corallo"]], alpha = 0.18) +
   geom_line(colour = pal_tesi[["corallo"]], linewidth = 1.2) +
   # evidenzia il punto riportato dalla fonte
@@ -38,7 +38,7 @@ g <- ggplot(punti_noti, aes(progetti, sforamento)) +
                      expand = expansion(mult = c(0, 0.02))) +
   scale_y_continuous(labels = function(x) paste0(x, "%"), limits = c(0, 100),
                      expand = expansion(mult = c(0, 0.02))) +
-  labs(x = "Quota cumulata dei progetti (dal più costoso)",
+  labs(x = "Quota cumulata dei progetti (dal maggiore sforamento)",
        y = "Quota cumulata dello sforamento") +
   tema_tesi()
 

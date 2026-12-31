@@ -6,17 +6,14 @@
 # quota attesa e osservata (bullet chart).
 # Dati: Tversky e Kahneman (1974), p. 1129: il valore reale cade fuori
 # dall'intervallo in circa il 30% dei problemi; con intervalli ben calibrati
-# la quota attesa è il 2%. Le fasce grigie (0-5%, 5-15%, 15-40%) sono solo
-# una scala visiva, senza significato statistico.
+# la quota attesa è il 2%. Lo sfondo grigio serve solo a far risaltare la barra.
 # =============================================================================
 
 source("00_tema_tesi.R")
 pc <- function(x) paste0(x, "%")
 
 g <- ggplot() +
-  annotate("rect", xmin = 0,  xmax = 5,  ymin = 0.62, ymax = 1.38, fill = "#E4E7EC") +
-  annotate("rect", xmin = 5,  xmax = 15, ymin = 0.62, ymax = 1.38, fill = "#D2D7DE") +
-  annotate("rect", xmin = 15, xmax = 40, ymin = 0.62, ymax = 1.38, fill = "#BFC5CE") +
+  annotate("rect", xmin = 0,  xmax = 40, ymin = 0.62, ymax = 1.38, fill = "#E4E7EC") +
   annotate("rect", xmin = 0, xmax = 30, ymin = 0.84, ymax = 1.16, fill = pal_tesi[["blu"]]) +
   annotate("rect", xmin = 1.7, xmax = 2.3, ymin = 0.70, ymax = 1.30, fill = pal_tesi[["corallo"]]) +
   annotate("text", x = 29.4, y = 1, label = "osservato: circa 30%", hjust = 1,

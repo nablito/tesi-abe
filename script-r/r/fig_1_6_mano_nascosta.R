@@ -4,7 +4,7 @@
 # fig_1_6_mano_nascosta.R
 # Figura 1.6 – Costi e benefici effettivi rispetto alle stime in 2.062 grandi opere.
 # (rapporto medio per tipo di opera).
-# Dati: Flyvbjerg e Sunstein (2016), Table 1, p. 16: rapporto medio tra
+# Dati: Flyvbjerg e Sunstein (2016), Table 1, p. 15: rapporto medio tra
 # valore effettivo e stimato (A/E), in termini reali; per il totale la media
 # ponderata (1,39 per i costi, 0,90 per i benefici).
 # =============================================================================
