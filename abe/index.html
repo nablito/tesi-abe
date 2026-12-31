@@ -84,6 +84,8 @@ select{width:230px;max-width:100%;text-align:center;text-align-last:center}
 .num input{width:230px;max-width:calc(100% - 60px);text-align:center}
 .num span{font-weight:600;color:var(--ink)}
 select:focus,input:focus,button:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
+html.quieto select:focus,html.quieto input:focus{outline:none}
+@supports selector(select:open){select:focus:not(:open):not(:focus-visible){outline:none}}
 .go{width:100%;height:58px;border:0;border-radius:12px;background:var(--cta);color:var(--ctaink);font:800 20px/1 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 0 #b5531a;display:flex;align-items:center;justify-content:center;gap:10px}
 .go:hover{filter:brightness(1.06)}.go:active{transform:translateY(2px);box-shadow:0 1px 0 #b5531a}
 .err{color:var(--real);font-weight:600;min-height:1.4em;margin:8px 0 0;font-size:15px}
@@ -388,10 +390,19 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)
 for(const id of ["classe","costo","durata"])$(id).addEventListener("input",()=>{scelto=-1;exAttivo=null;segna();segnaEstr();segnaCom();document.querySelector(".res").classList.add("vecchio");$("err").textContent="";});
 const seValido=()=>{const c=euro($("costo").value),g=leggiDurata();if(c>=1&&c<1e12&&g>=1&&g<=36525)calcola();};
 $("classe").addEventListener("change",seValido); // cambiando la classe i risultati si aggiornano subito
-$("f").addEventListener("submit",e=>{e.preventDefault();calcola();mostra();});
+$("f").addEventListener("submit",e=>{e.preventDefault();calcola();mostra();if(!$("err").textContent)quieto(true);});
+// il bordo arancione segna il campo che si sta usando: dopo una scelta dal menu, l’invio o la chiusura della tastiera sparisce, e torna al primo tocco o tasto
+let conDito=false;const quieto=on=>document.documentElement.classList.toggle("quieto",on);
+addEventListener("pointerdown",()=>{conDito=true;quieto(false);},true);
+addEventListener("keydown",()=>{conDito=false;quieto(false);},true);
+for(const m of document.querySelectorAll("select"))m.addEventListener("change",()=>{if(conDito)quieto(true);});
+addEventListener("focus",()=>{const a=document.activeElement;if(conDito&&a&&a.tagName==="SELECT")quieto(true);});
+if(window.visualViewport){let h=visualViewport.height;visualViewport.addEventListener("resize",()=>{const n=visualViewport.height,a=document.activeElement;if(n>h+120&&a&&a.tagName==="INPUT")quieto(true);h=n;});}
 const unaColonna=()=>getComputedStyle(document.querySelector(".main")).gridTemplateColumns.split(" ").length<2;
 const vai=el=>el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
-function mostra(){if($("err").textContent)return;const t=$("testa").getBoundingClientRect().top;if(unaColonna()){if(document.activeElement)document.activeElement.blur();vai($("testa"));}else if(t<0||t>innerHeight*.6)vai($("testa"));} // solo dopo un tocco: sul telefono il risultato sta sotto il modulo, al computer si scorre solo se è fuori dallo schermo
+function vaiRis(){vai($("testa"));let ok=true;const F=()=>{ok=false;},E=["pointerdown","wheel","keydown"];for(const t of E)addEventListener(t,F,{passive:true}); // se la tastiera che si chiude interrompe lo scorrimento, lo si completa
+  setTimeout(()=>{for(const t of E)removeEventListener(t,F);if(ok&&Math.abs($("testa").getBoundingClientRect().top)>40&&scrollY+innerHeight<document.documentElement.scrollHeight-4)vai($("testa"));},1100);}
+function mostra(){if($("err").textContent)return;const t=$("testa").getBoundingClientRect().top;if(unaColonna()){if(document.activeElement)document.activeElement.blur();vaiRis();}else if(t<0||t>innerHeight*.6)vai($("testa"));} // solo dopo un tocco: sul telefono il risultato sta sotto il modulo, al computer si scorre solo se è fuori dallo schermo
 // I dati dei lavori veri (titoli e schede OpenCoesione compresi) sono in fondo alla pagina: il calcolo è pronto prima che arrivino
 let TEST=null,TIT=null,TUTTI=0,TOTC=0,TOTD=0,FUORID={su:0,giu:0},FUORIC={su:0,giu:0},ENTROP=0,ENTROS=0,IDX=new Map(),GRUPPI=[],CODA=null;
 function quando(el,fn){if(TEST){fn();return;}CODA=fn;for(const x of document.querySelectorAll(".car"))x.remove();const a=document.createElement("p");a.className="car";a.setAttribute("role","status");a.textContent="Sto caricando i lavori veri…";el.after(a);}
@@ -440,6 +451,7 @@ const norm=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[
 const gruppi=()=>{const m=new Map();TEST.d.forEach((x,i)=>{if(!TEST.c[x[0]])return;const k=x[0]+"|"+x[1];if(!m.has(k))m.set(k,{nome:TEST.c[x[0]],reg:TEST.r[x[1]],n:norm(TEST.c[x[0]]),idx:[]});m.get(k).idx.push(i);});return [...m.values()];};
 let COM=[],GSEL=null;
 const lav=n=>n===1?"1 lavoro":fmt(n)+" lavori";
+function chiudiCom(){if($("lavcom").innerHTML&&!COM.includes(exAttivo)&&unaColonna()){$("lavcom").innerHTML="";$("sugg").innerHTML="";$("comune").value="";COM=[];}} // sul telefono l’elenco del comune sta subito sopra i risultati: si chiude quando il calcolo riguarda altro
 function segnaCom(){for(const b of document.querySelectorAll("#lavcom .lc-r"))b.setAttribute("aria-pressed",String(exAttivo===COM[+b.dataset.k]));}
 function suggerisci(){const q=norm($("comune").value.trim());const box=$("sugg");
   if(q.length<2){box.innerHTML="";return;}
@@ -680,7 +692,7 @@ function calcola(){
   if(!(g>=1)){$("err").textContent="Scrivi la durata: per esempio 365 giorni oppure 12 mesi.";return false;}
   if(c>=1e12){$("err").textContent="Scrivi un costo sotto i mille miliardi di euro.";return false;}
   if(g>36525){$("err").textContent="Scrivi una durata sotto i 100 anni.";return false;}
-  $("err").textContent="";segna();document.querySelector(".res").classList.remove("vecchio");
+  $("err").textContent="";segna();chiudiCom();document.querySelector(".res").classList.remove("vecchio");
   $("costo").value=fmt(c,c%1?2:0);{const v=$("durata").value,u=$("unita").value;if(u==="g"||/[a-z]/i.test(v))metti(g,"g");else if(!ESATTI||ESATTI.v!==v||ESATTI.u!==u){$("durata").value=String(decimale(v)).replace(".",",");ESATTI={v:$("durata").value,u,g};}scritto=false;}
   const rc=stima(c,classe,"costo"),rd=stima(g,classe,"durata"),p=exAttivo;
   const tl=p&&p[6]>=0?TIT[p[6]]:null,th=$("titlav");
