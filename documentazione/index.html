@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Il metodo di ABE passo per passo: dati OpenCoesione, stima bayesiana, fascia conformale e verifiche.">
-<title>ABE – documentazione</title>
+<title>ABE – Documentazione</title>
 <meta name="author" content="Fabio Frasci">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3A5F'/%3E%3Crect x='9' y='26' width='46' height='12' rx='6' fill='%238fb4e0'/%3E%3Crect x='28' y='14' width='6' height='36' rx='3' fill='%23fff'/%3E%3Ccircle cx='45' cy='32' r='8' fill='%23E8742A'/%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="ABE – tesi di Fabio Frasci">
-<meta property="og:title" content="ABE – documentazione"><meta property="og:description" content="Il metodo di ABE passo per passo: dati, stima e verifiche.">
+<meta property="og:title" content="ABE – Documentazione"><meta property="og:description" content="Il metodo di ABE passo per passo: dati, stima e verifiche.">
 <meta property="og:url" content="https://nablito.github.io/tesi-abe/documentazione/"><meta property="og:image" content="https://nablito.github.io/tesi-abe/anteprima.png"><meta name="twitter:card" content="summary_large_image">
 <style>
 /* Hanken Grotesk (SIL Open Font License 1.1), incluso nella pagina */
@@ -71,7 +71,7 @@ a{color:var(--blu)}
 <p>Il metodo di ABE passo per passo: dati, stima e verifiche</p>
 </div></header>
 <main class="doc">
-<p class="intro">ABE (Adaptive Bayesian Estimator) corregge il costo e la durata pianificati di un progetto con l’esperienza dei progetti simili e indica una fascia che contiene l’esito reale 95 volte su 100. Questa pagina riassume il metodo; i dettagli sono nei capitoli 2 e 3 della tesi.</p>
+<p class="intro">ABE (Adaptive Bayesian Estimator) corregge il costo e la durata pianificati di un progetto con l’esperienza dei progetti simili e indica una fascia che contiene l’esito reale 95 volte su 100. Questa pagina riassume il metodo. I dettagli sono nei capitoli 2 e 3 della tesi.</p>
 
 <section class="sez"><h2><span class="n">1</span>I dati</h2>
 <p>I progetti vengono da <b>OpenCoesione</b>, dataset «Progetti con tracciato esteso», dati al 30 aprile 2026: 1.855.230 progetti delle politiche di coesione, con licenza CC BY 4.0. Sono dati di monitoraggio amministrativo, trasmessi dalle amministrazioni al Sistema Nazionale di Monitoraggio <span class="nw">(MEF-RGS-IGRUE)</span>.</p>
@@ -150,7 +150,7 @@ a{color:var(--blu)}
 </table></div>
 <p class="cap">Quota sul test: progetti finiti entro quella durata, o con un costo finale compreso in quell’intervallo.</p>
 <p>Questi livelli valgono in media sulla classe, non per ogni piano, perché la percentuale aggiunta è la stessa per tutti. Nei lavori pubblici, con lo stesso +39%, finisce in tempo il 50,8% dei progetti previsti fino a tre mesi, il 69,6% di quelli tra due e tre anni e il 96% di quelli oltre i quattro.</p>
-<p>Per questo il prototipo affianca alla media i <b>lavori con una durata simile</b>: tra i 10.889 conclusi prende quelli previsti tra due terzi e una volta e mezza la durata scritta, e conta quanti hanno rispettato il piano e quanti la scadenza di ABE. Se la quota si allontana da 80 su 100, avverte che conviene prevedere più giorni, o che ne bastano meno. È un conteggio, non una stima del modello.</p>
+<p>Per questo il prototipo affianca alla media i <b>progetti con una durata simile</b>: tra quelli conclusi del test, nella stessa classe, prende quelli previsti tra due terzi e una volta e mezza la durata scritta, e conta quanti hanno rispettato il piano e quanti la scadenza di ABE. Se la quota si allontana da quella attesa (80 su 100 nei lavori pubblici, 90 nelle altre due classi), avverte che conviene prevedere più giorni, o che bastano meno giorni. È un conteggio, non una stima del modello.</p>
 <p>Sui programmi, la prova è un’estrazione a caso: su 20.000 programmi di 100 lavori pubblici conclusi del test, la stima di ABE è più vicina alla spesa vera di quella del piano nell’86% dei casi. L’errore mediano è quasi zero, contro il +6,1% del piano.</p>
 </section>
 
@@ -174,7 +174,25 @@ a{color:var(--blu)}
 </ul>
 </section>
 
-<section class="sez"><h2><span class="n">6</span>Riferimenti</h2>
+<section class="sez"><h2><span class="n">6</span>A che cosa serve e dove si ferma</h2>
+<p>ABE serve a chi, prima di cominciare, deve promettere una scadenza o programmare la spesa di molte opere:</p>
+<ul>
+<li><b>la scadenza diventa credibile</b>: con il margine di ABE la rispettano 80 lavori pubblici su 100, con la sola durata del piano 66;</li>
+<li><b>la spesa di molte opere diventa prevedibile</b>: su programmi di cento lavori conclusi il totale resta entro il 5% in 82 casi su 100, con il piano in 38;</li>
+<li><b>ABE sa quando fermarsi</b>: dove correggere non riduce l’errore tipico, lascia il piano com’è;</li>
+<li><b>chiunque può controllarlo</b>, su 10.889 lavori veri.</li>
+</ul>
+<p>I limiti principali, spiegati nelle Conclusioni della tesi, sono cinque:</p>
+<ul>
+<li>il costo previsto è il finanziamento assegnato, non un preventivo: gli sforamenti non si vedono;</li>
+<li>ABE impara solo dai progetti già finiti: contando anche i lavori pubblici oltre la scadenza e ancora aperti, il 39% in più basterebbe 73 volte su 100, non 80;</li>
+<li>la correzione è uguale, in percentuale, per tutta la classe: nei lavori piccoli o brevi il margine basta meno spesso;</li>
+<li>la storia non garantisce il futuro: nei lavori finiti nel 2024 e nel 2025 il 39% in più è bastato 72 volte su 100, quindi i numeri vanno aggiornati a ogni rilascio dei dati;</li>
+<li>ABE misura il ritardo, ma non ne spiega la causa.</li>
+</ul>
+</section>
+
+<section class="sez"><h2><span class="n">7</span>Riferimenti</h2>
 <ul>
 <li>F. Frasci, «Adaptive Bayesian Estimator (ABE): Machine learning per il forecasting del rischio negli investimenti pubblici e privati», Tesi di Laurea Magistrale in Management (LM-77), Universitas Mercatorum, Relatore: Prof. Andrea Mazzitelli, A.A. 2026/2027: capitolo 2 (dati e modello) e capitolo 3 (verifiche);</li>
 <li>OpenCoesione, dataset «Progetti con tracciato esteso», dati al 30/04/2026, pubblicati con licenza <span style="white-space:nowrap">CC BY 4.0</span> e scaricabili dalla sezione open data del sito <a href="https://opencoesione.gov.it/it/opendata/" target="_blank" rel="noopener">OpenCoesione</a>;</li>

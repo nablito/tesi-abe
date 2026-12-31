@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Gli script R e i dati delle figure della tesi su ABE, da scaricare e rieseguire.">
-<title>ABE – script R</title>
+<title>ABE – Script</title>
 <meta name="author" content="Fabio Frasci">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3A5F'/%3E%3Crect x='9' y='26' width='46' height='12' rx='6' fill='%238fb4e0'/%3E%3Crect x='28' y='14' width='6' height='36' rx='3' fill='%23fff'/%3E%3Ccircle cx='45' cy='32' r='8' fill='%23E8742A'/%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="ABE – tesi di Fabio Frasci">
-<meta property="og:title" content="ABE – script"><meta property="og:description" content="Il codice R utilizzato per la tesi, con i dati delle figure.">
+<meta property="og:title" content="ABE – Script"><meta property="og:description" content="Il codice e i dati delle figure della tesi.">
 <meta property="og:url" content="https://nablito.github.io/tesi-abe/script-r/"><meta property="og:image" content="https://nablito.github.io/tesi-abe/anteprima.png"><meta name="twitter:card" content="summary_large_image">
 <style>
 /* Hanken Grotesk (SIL Open Font License 1.1), incluso nella pagina */
@@ -101,11 +101,11 @@ a{color:var(--blu)}
 </style>
 <header class="top"><div class="wrap">
 <h1>Script</h1>
-<p>Il codice R utilizzato per la tesi</p>
+<p>Il codice e i dati delle figure della tesi</p>
 </div></header>
 <main class="doc">
 <section class="sez"><h2>Script e dati delle figure</h2>
-<p>I grafici della tesi sono prodotti in R, con ggplot2 e pochi pacchetti di supporto; gli schemi delle Figure 2.6 e 2.8 sono disegnati in Python con matplotlib. Ogni script porta nel nome il numero della figura, carica il tema grafico comune (<code>00_tema_tesi.R</code>) e indica nell’intestazione la fonte dei dati e i passaggi del calcolo. Lo script <code>00_esegui_tutte_le_figure.R</code> rigenera in un solo passaggio tutte le figure in R, ciascuna con il testo ingrandito come in tesi.</p>
+<p>I grafici della tesi sono prodotti in R, con ggplot2 e pochi pacchetti di supporto. Gli schemi delle Figure 2.6 e 2.8 sono disegnati in Python con matplotlib. Ogni script porta nel nome il numero della figura, carica il tema grafico comune (<code>00_tema_tesi.R</code>) e indica nell’intestazione la fonte dei dati e i passaggi del calcolo. Lo script <code>00_esegui_tutte_le_figure.R</code> rigenera in un solo passaggio tutte le figure in R, ciascuna con il testo ingrandito come in tesi.</p>
 <p>Il file da scaricare contiene i 42 script R, i 2 script Python e i 20 file di dati letti dagli script. Sono dati derivati dai progetti di OpenCoesione (dati al 30/04/2026, licenza <span style="white-space:nowrap">CC BY 4.0</span>): valori aggregati o valori per progetto, senza nomi né codici. Il file originale di OpenCoesione non è incluso e si scarica dalla sezione open data del sito <a href="https://opencoesione.gov.it/it/opendata/" target="_blank" rel="noopener">OpenCoesione</a>.</p>
 <a class="scarica" href="script_e_dati_tesi.zip" download>Scarica script e dati</a>
 <p class="peso">Archivio zip, 21,6 MB</p>
