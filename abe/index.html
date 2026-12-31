@@ -393,7 +393,8 @@ $("classe").addEventListener("change",seValido); // cambiando la classe i risult
 $("f").addEventListener("submit",e=>{e.preventDefault();calcola();mostra();if(!$("err").textContent)quieto(true);});
 // il bordo arancione segna il campo che si sta usando: dopo una scelta dal menu, l’invio o la chiusura della tastiera sparisce, e torna al primo tocco o tasto
 let conDito=false;const quieto=on=>document.documentElement.classList.toggle("quieto",on);
-addEventListener("pointerdown",()=>{conDito=true;quieto(false);},true);
+addEventListener("pointerdown",e=>{conDito=true;if(e.target===document.activeElement)quieto(false);},true); // se si tocca un altro campo il bordo si accende solo quando quel campo è attivo (focusin): così non lampeggia su quello di prima
+addEventListener("focusin",()=>quieto(false));
 addEventListener("keydown",()=>{conDito=false;quieto(false);},true);
 for(const m of document.querySelectorAll("select"))m.addEventListener("change",()=>{if(conDito)quieto(true);});
 addEventListener("focus",()=>{const a=document.activeElement;if(conDito&&a&&a.tagName==="SELECT")quieto(true);});
